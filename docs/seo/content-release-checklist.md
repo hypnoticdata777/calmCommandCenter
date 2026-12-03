@@ -69,7 +69,7 @@ Last reconciled: November 10, 2026. See the [architecture/topology reference](..
 - Supply descriptive alt text. Do not treat the image itself as the only accessible explanation of code.
 - Put evidence notes in `src/app/data/journalImageCaptions.ts`, keyed by the exact served image path. Do not put provenance notes into the narrative merely to place them near an image.
 - Captions render as smaller italic `figcaption` text. English callers pass the map; Spanish callers need an explicit map prop if adding captions there.
-- FN 11/12 currently opt into centered 560px figures. A new article must explicitly opt in if compact presentation is desired; both article and expanded-preview callers must agree.
+- FN 11–13 currently opt into centered 560px figures. A new article must explicitly opt in if compact presentation is desired; both article and expanded-preview callers must agree.
 - Click/tap and keyboard activation must open the native image dialog. Verify Close, Escape, outside dismissal, focus restoration, scroll restoration, and article-navigation cleanup.
 - Verify original-image links and source links. Recheck both themes and mobile/desktop overflow after presentation changes.
 - Distinguish original screenshots, typeset source or supplied logs, historical test results, and generated artwork. Label generated illustrations explicitly; do not imply a fresh test run or a real customer record.

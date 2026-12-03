@@ -7,5 +7,10 @@ export const journalImageCaptions: Readonly<Record<string, string>> = {
   "/images/journal/fn-twelve-rename-fix.png": "The [rename fix](https://github.com/hypnoticdata777/pm-ops-map/commit/5ae3c9d) removes the premature saved flag. This card reproduces a source diff; it is not a screenshot of GitHub.",
   "/images/journal/fn-twelve-test-layers.png": "Compare the [unit test](https://github.com/hypnoticdata777/pm-ops-map/blob/c0bb7bbaeea8b1a68e92eb8078ae16a087f20a05/js/__tests__/rename-task.test.js) with the [browser recording](https://github.com/hypnoticdata777/pm-ops-map/blob/c0bb7bbaeea8b1a68e92eb8078ae16a087f20a05/e2e/tracking-interactions.spec.js). A browser test automates interactions; it is not literally a human tester.",
   "/images/journal/fn-twelve-recording-delta.png": "Historical counts supplied with the article. The [recording-compaction commit](https://github.com/hypnoticdata777/pm-ops-map/commit/a47c04c) documents the change to initial state plus deltas. These figures are not a fresh performance measurement.",
-  "/images/journal/fn-twelve-checkmark-lock.webp": "A checkmark records a reported status; it does not prove that the lock works. AI-generated editorial illustration, not an actual inspection photo or a screenshot of a customer record."
+  "/images/journal/fn-twelve-checkmark-lock.webp": "A checkmark records a reported status; it does not prove that the lock works. AI-generated editorial illustration, not an actual inspection photo or a screenshot of a customer record.",
+  "/images/journal/fn-thirteen-hamster-wheel.webp": "How I thought I looked. Editorial illustration.",
+  "/images/journal/fn-thirteen-eleventh-floor.webp": "The eleventh floor, where it all began. Illustrative office scene.",
+  "/images/journal/fn-thirteen-noi-scenario.webp": "Illustrative scenario using the article’s assumptions: $600 in lost rent plus $400 in routine turnover expenses.",
+  "/images/journal/fn-thirteen-spare-key.webp": "The spare key shares the same point of failure as the original. Editorial illustration.",
+  "/images/journal/fn-thirteen-feeding-the-machine.webp": "Feeding and being fed by the machine. Editorial illustration."
 };
