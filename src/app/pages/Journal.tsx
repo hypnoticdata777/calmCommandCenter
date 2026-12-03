@@ -1400,7 +1400,7 @@ export const journalEntries = [
   {
     "label": "Field Note 13",
     "slug": "the-economics-of-everyday-decisions",
-    "title": "The Economics of Everyday Decisions",
+    "title": "Being Busy Is Not a KPI.",
     "readTime": "8 min read",
     "type": "Operations × Economics × Engineering",
     "date": "Dec 2, 2026",
