@@ -32,7 +32,7 @@ The first ten SEO organization passes are complete.
 - **V9 metadata validation:** added a reusable live SEO validator, confirmed all sitemap routes, verified route-specific metadata and structured data, checked social image availability, and logged the first Search Console indexing request.
 - **V10 breadcrumbs and performance:** added BreadcrumbList structured data across non-home routes, upgraded the live SEO validator to enforce breadcrumb quality, added a performance budget script, and created a public content release checklist.
 
-Current repository status: the sitemap and prerender build cover **26 public routes**, including 12 English Field Notes, two Spanish notes, three Work case studies, and their index/static pages. The build creates route-specific metadata, structured data, and a limited static fallback; the complete article and interactive UI mount in the browser using React `createRoot`. This is not React hydration or full article server-side rendering. Historical live-validation reports below remain dated evidence; the current production deployment has not been revalidated by this documentation update.
+Current repository status: the sitemap and prerender build cover **27 public routes**, including 13 English Field Notes, two Spanish notes, three Work case studies, and their index/static pages. The build creates route-specific metadata, structured data, and a limited static fallback; the complete article and interactive UI mount in the browser using React `createRoot`. This is not React hydration or full article server-side rendering. Historical live-validation reports below remain dated evidence; the current production deployment has not been revalidated by this documentation update.
 
 Owner-side indexing work remains in Google Search Console: use URL Inspection and request indexing for priority pages after verifying deployment.
 
@@ -132,6 +132,7 @@ The repo also includes an interactive requirements brief that separates the two 
 | `/journal/emailvault-needed-boundaries` | Field Note 10 article page |
 | `/journal/why-automated-fixes-break-production-systems` | Field Note 11: dependency fixes and invitation boundaries |
 | `/journal/caffeine-context-and-ci-cd` | Field Note 12: runner drift, browser tests, and operational verification |
+| `/journal/the-economics-of-everyday-decisions` | Field Note 13: operational effectiveness, maintenance economics, and backup verification |
 | `/es` | Spanish home page |
 | `/es/contacto` | Spanish contact page |
 | `/es/notas/un-dashboard-acumula-datos-un-centro-de-comando-asigna-realidad` | Spanish Nota 1 article page |
@@ -159,7 +160,7 @@ The repo also includes an interactive requirements brief that separates the two 
 - **Work page** - three portfolio case studies, with positioning, links, problem/solution copy, builder notes, local screenshots for PM Ops Map, TechSync Ops, and TurnFlow Home, and dedicated case-study URLs.
 - **Product requirements brief** - an interactive HTML split between TurnFlow Home and TechSync Ops.
 - **Journal page** - real written content, with a browsable index, dedicated URLs, listen controls, and related links for each published Field Note.
-- **Journal evidence images** - FN 11/12 use centered 560px figures, linked italic captions, and click/tap-to-expand image dialogs. Escape, Close, or an outside click dismisses the dialog. The original image remains available in a new tab.
+- **Journal evidence images** - FN 11–13 use centered 560px figures, linked italic captions, and click/tap-to-expand image dialogs. Escape, Close, or an outside click dismisses the dialog. The original image remains available in a new tab.
 - **Favicon** - larger artwork with 16/32/64px PNGs and a multi-resolution ICO fallback; both the app shell and prerender template declare the same assets.
 - **SEO foundation** - metadata helper, canonical URLs, sitemap, robots file, social preview asset, Journal article URLs, Work case-study URLs, screenshots, and internal related-link paths.
 - **ImageWithFallback** - a small utility for handling broken image URLs cleanly.
@@ -327,7 +328,7 @@ tsconfig.node.json                # Vite configuration type checking
 scripts/                          # Build-time SEO, live SEO, lint, performance checks
 tests/content-data.test.mjs        # Nine current content/rendering tests
 public/
-  sitemap.xml                     # 26 current public page URLs
+  sitemap.xml                     # 27 current public page URLs
   robots.txt
   favicon-v2-{16,32,64}.png
   favicon.ico

@@ -166,7 +166,7 @@ masters outside this checkout are not guaranteed reproducible repository tooling
 | `/es/notas/:slug` | `SpanishJournalEntry.tsx` |
 | `*` | `NotFound.tsx` |
 
-Current public page count: **26** — six English index/static pages, 12 English
+Current public page count: **27** — six English index/static pages, 13 English
 articles, three Work detail pages, three Spanish index/static pages, and two
 Spanish articles. Image/download URLs are static assets, not sitemap page entries.
 The 404 component does not by itself guarantee an HTTP 404 status from the host.
@@ -218,7 +218,7 @@ smaller italic `<figcaption>` text, with supported source links retained.
 They are separate from narrative sections and therefore are not read as ordinary
 article text by `ArticleListenControls`.
 
-FN 11 and FN 12 opt into `compactImages`: centered, fluid-width figures capped at
+FN 11–13 opt into `compactImages`: centered, fluid-width figures capped at
 560px. The prop defaults to false. All supported Journal images can open a native
 `<dialog>` from a keyboard-accessible button. The modal supports Close, Escape,
 and outside-click dismissal; background scrolling is restored on close. Native
@@ -278,7 +278,7 @@ must declare the same favicon assets.
 `public/sitemap.xml` and the expected-schema map in `validate-seo.mjs` are maintained
 separately. They do not automatically change when an article record is added.
 The live validator derives its expected URL count from that map rather than a
-separate numeric constant. Keep all 26 current entries consistent when adding routes.
+separate numeric constant. Keep all 27 current entries consistent when adding routes.
 
 ## 7. Public Assets, Favicon, and Downloads
 
@@ -385,7 +385,7 @@ articles/media and the [SEO progress log](../seo/seo-progress-log.md) for chrono
 - Sitemap, route metadata, validator expectations, language maps, and runtime pages
   still need coordinated updates; a shared content manifest is proposed, not built.
 - Work overview consumes shared case-study data but keeps some editorial copy locally.
-- Compact image selection currently checks the FN 11/12 slugs; explicit per-article
+- Compact image selection currently checks the FN 11–13 slugs; explicit per-article
   media presentation metadata would scale better as more layouts are required.
 - Journal images do not currently declare intrinsic width/height attributes. Full-size
   links do not replace accessible text explanations for code in images.
