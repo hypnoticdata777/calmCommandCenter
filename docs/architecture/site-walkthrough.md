@@ -141,10 +141,11 @@ calmCommandCenter/
 └── dist/                          # Generated, ignored; not source content
 ```
 
-There is no current `src/app/components/ui/` directory or installed Radix/shadcn
-runtime component library. Legacy theme/attribution files do not imply those
-components remain installed. Temporary generation scripts and generated image
-masters outside this checkout are not guaranteed reproducible repository tooling.
+No shadcn/ui or Radix: This project does not use Radix or shadcn, and src/app/components/ui/ does not exist. 
+Any remaining theme or attribution files are legacy artifacts.
+• External assets: Temporary generation scripts and source image masters outside this repo are not tracked and should not be treated as reproducible project tooling
+and should not be treated as reproducible project tooling.
+
 
 ## 4. Routes and Content Ownership
 
