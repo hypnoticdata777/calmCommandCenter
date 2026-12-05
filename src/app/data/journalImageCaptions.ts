@@ -10,7 +10,7 @@ export const journalImageCaptions: Readonly<Record<string, string>> = {
   "/images/journal/fn-twelve-checkmark-lock.webp": "A checkmark records a reported status; it does not prove that the lock works. AI-generated editorial illustration, not an actual inspection photo or a screenshot of a customer record.",
   "/images/journal/fn-thirteen-hamster-wheel.webp": "How I thought I looked. Editorial illustration.",
   "/images/journal/fn-thirteen-eleventh-floor.webp": "The eleventh floor, where it all began. Illustrative office scene.",
-  "/images/journal/fn-thirteen-noi-scenario.webp": "Illustrative scenario using the article’s assumptions: $600 in lost rent plus $400 in routine turnover expenses.",
+  "/images/journal/fn-thirteen-noi-scenario.webp": "Illustrative scenario using the article’s assumptions. $800 in lost rent plus $400 in routine turnover expenses lowers NOI by $1,200.",
   "/images/journal/fn-thirteen-spare-key.webp": "The spare key shares the same point of failure as the original. Editorial illustration.",
   "/images/journal/fn-thirteen-feeding-the-machine.webp": "Feeding and being fed by the machine. Editorial illustration."
 };

@@ -95,6 +95,16 @@ export function JournalBody({
               </figure>
             );
           }
+          const listItems = section.split("\n");
+          if (listItems.length > 1 && listItems.every((item) => item.startsWith("- "))) {
+            return (
+              <ul key={index} className="list-disc space-y-2 pl-6 text-xl leading-[1.75] text-foreground/72 md:text-2xl">
+                {listItems.map((item, itemIndex) => (
+                  <li key={itemIndex}>{inlineContent(item.slice(2))}</li>
+                ))}
+              </ul>
+            );
+          }
           if (subheads.has(section)) {
             return (
               <h3 key={`${index}-${section}`} className="pt-3 font-display text-3xl font-bold leading-tight tracking-wide text-brand/85 md:text-4xl">
