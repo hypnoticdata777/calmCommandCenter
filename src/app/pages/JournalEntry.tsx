@@ -46,7 +46,7 @@ export function JournalEntry() {
   }));
 
   return (
-    <main className="min-h-screen text-foreground px-6 py-28 sm:px-8 sm:py-32 relative z-10">
+    <main className="min-h-screen text-foreground px-5 pt-20 pb-16 sm:px-10 sm:pt-28 lg:px-16 relative z-10">
       <Seo
         title={`${entry.label}: ${entry.title} | h777 Journal`}
         description={entry.excerpt}
@@ -92,9 +92,9 @@ export function JournalEntry() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeIn" }}
-        className="mx-auto w-full max-w-5xl space-y-14"
+        className="w-full max-w-4xl space-y-8 text-left sm:space-y-12"
       >
-        <header className="max-w-4xl space-y-7 border-b border-foreground/10 pb-12 text-left">
+        <header className="space-y-3 border-b border-foreground/10 pb-6 sm:space-y-5 sm:pb-8">
           <Link
             to="/journal"
             className="inline-block font-display text-sm tracking-wide text-brand/70 transition-colors hover:text-brand"
@@ -102,21 +102,28 @@ export function JournalEntry() {
             Back to Journal
           </Link>
 
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-widest text-brand/60">
+          <div className="space-y-1">
+            <p className="text-sm font-semibold text-foreground/85">
               {entry.label} / {entry.date}
             </p>
-            <p className="text-xs uppercase tracking-[0.24em] text-foreground/35">
-              {entry.type} / {entry.readTime}
+            <p className="text-sm leading-snug text-foreground/75">
+              {entry.type}
             </p>
           </div>
 
-          <h1 className="text-4xl font-bold leading-tight tracking-wide md:text-6xl">
+          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
             {entry.title}
           </h1>
 
-          <p className="max-w-3xl text-lg leading-[1.8] text-foreground/60 md:text-xl">
+          <p className="max-w-3xl text-lg font-semibold leading-snug text-foreground/85 sm:text-2xl">
             {entry.excerpt}
+          </p>
+
+          <p className="text-base font-bold text-foreground sm:text-lg">
+            {entry.readTime}
+            {entry.approximateWordCount
+              ? ` · ~${entry.approximateWordCount.toLocaleString("en-US")} words`
+              : ""}
           </p>
 
           <ArticleListenControls
