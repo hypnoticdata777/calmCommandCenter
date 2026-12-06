@@ -13,7 +13,9 @@ type ArticleListenControlsProps = {
 function normalizeSpeechText(value: string) {
   return value
     .replace(/!?\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\*\*\*([^*]+)\*\*\*/g, "$1")
+    .replace(/(\*{1,3})([^*]+)\1/g, "$2")
+    .replace(/^#{2,3} |^- /gm, "")
+    .replace(/^\|(.+)\|$/gm, (_, row: string) => row.split("|").map((cell) => cell.trim()).join(", ") + ".")
     .replace(/[“”]/g, '"')
     .replace(/[‘’]/g, "'")
     .replace(/\s+/g, " ")

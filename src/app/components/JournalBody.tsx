@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 
-// Only explicit HTTPS links and triple-star bold/italic spans are supported.
+// Inline formatting supports explicit HTTPS links and asterisk emphasis.
 // React escapes all displayed text; raw HTML is never interpreted.
 function inlineContent(text: string) {
-  return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\)|\*\*\*[^*]+\*\*\*)/g).map((part, index) => {
+  return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\)|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) => {
     const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
     return link ? (
       <a key={index} href={link[2]} className="text-brand underline underline-offset-4 hover:opacity-80">
@@ -11,6 +11,10 @@ function inlineContent(text: string) {
       </a>
     ) : /^\*\*\*[^*]+\*\*\*$/.test(part) ? (
       <strong key={index}><em>{part.slice(3, -3)}</em></strong>
+    ) : /^\*\*[^*]+\*\*$/.test(part) ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : /^\*[^*]+\*$/.test(part) ? (
+      <em key={index}>{part.slice(1, -1)}</em>
     ) : <Fragment key={index}>{part}</Fragment>;
   });
 }
@@ -105,10 +109,41 @@ export function JournalBody({
               </ul>
             );
           }
-          if (subheads.has(section)) {
+          const tableRows = section.split("\n");
+          if (tableRows.length > 1 && tableRows.every((row) => /^\|[^|]+\|[^|]+\|$/.test(row))) {
+            const [headers, ...rows] = tableRows.map((row) =>
+              row.slice(1, -1).split("|").map((cell) => cell.trim())
+            );
+            return (
+              <table key={index} className="w-full border-collapse text-left text-base leading-relaxed text-foreground/85 md:text-lg">
+                <thead>
+                  <tr className="border-b-2 border-foreground/25">
+                    <th scope="col" className="py-2 pr-4">{inlineContent(headers[0])}</th>
+                    <th scope="col" className="py-2">{inlineContent(headers[1])}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map(([label, value], rowIndex) => (
+                    <tr key={rowIndex} className="border-b border-foreground/15">
+                      <th scope="row" className="py-2 pr-4 font-normal">{inlineContent(label)}</th>
+                      <td className="py-2">{inlineContent(value)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            );
+          }
+          if (section.startsWith("### ")) {
+            return (
+              <h4 key={index} className="pt-2 text-xl font-bold text-foreground/90 md:text-2xl">
+                {inlineContent(section.slice(4))}
+              </h4>
+            );
+          }
+          if (section.startsWith("## ") || subheads.has(section)) {
             return (
               <h3 key={`${index}-${section}`} className="pt-3 font-display text-3xl font-bold leading-tight tracking-wide text-brand/85 md:text-4xl">
-                {inlineContent(section)}
+                {inlineContent(section.replace(/^## /, ""))}
               </h3>
             );
           }
