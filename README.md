@@ -1,12 +1,12 @@
 # Calm Command Center
 
-A public portfolio site for `h777`, built to showcase property management tools, case studies, lab notes, and workflow experiments in a calm command center style.
+**h777.dev is Carlos Sanchez’s developer portfolio.** It brings together software projects, case studies, experiments, and Field Notes on building tools for real workflows.
+
+[Visit the site](https://h777.dev/) · [Read the Field Notes](https://h777.dev/journal) · [Explore the Work](https://h777.dev/work)
 
 ## Architecture Reference
 
 For the single document covering system topology, project structure, runtime, content, build output, and deployment boundaries, read **[Site Architecture & Project Topology](docs/architecture/site-walkthrough.md)**.
-
-Documentation reconciled with the repository on November 11, 2026. Local implementation and historical production validation are distinguished below.
 
 ## What It Is
 
@@ -16,29 +16,11 @@ The site now follows a simple maturity loop: Journal captures the thinking, Lab 
 
 The default look is dark and editorial: serif type, red accents, soft glows, and slow geometric motion. There is also a light theme with cyan accents available from the nav.
 
-## SEO Progress
+## SEO and prerendering
 
-The first ten SEO organization passes are complete.
+The production build generates route-specific titles, descriptions, canonical URLs, social previews, structured data, and limited fallback HTML for **27 public routes**. React mounts the full pages and interactive features in the browser with `createRoot`. See the [sitemap](public/sitemap.xml) and [prerender script](scripts/prerender-seo.mjs).
 
-- **V1 metadata foundation:** route-aware SEO helper, page-specific titles and descriptions, canonical URLs, default social metadata, structured data, `robots.txt`, `sitemap.xml`, and a first branded social preview asset.
-- **V2 Journal URLs:** each published Field Note now has a dedicated `/journal/...` route, article metadata, excerpt, ISO date, canonical URL, structured data, sitemap entry, and a `Read` path from the Journal index.
-- **Journal listen mode:** published Field Notes include browser-powered Listen, Pause, Resume, Restart, and Stop controls on the article route and expanded Journal preview.
-- **V3 Work case study URLs:** PM Ops Map, TechSync Ops, and TurnFlow Home now have dedicated `/work/...` routes, case-study metadata, structured data, sitemap entries, and `Read case study` paths from the Work overview.
-- **V4 social preview polish:** added a reliable `1200x630` PNG share card, wired Open Graph/X image metadata with alt text, width, height, and type where appropriate, added article metadata for Field Notes and case studies, and added a small branded favicon.
-- **V5 screenshot SEO:** copied portfolio-safe Work screenshots into `public/images/work/...`, replaced external PM Ops Map screenshot URLs with local assets, added image alt text and dimensions, and aligned TechSync Ops and TurnFlow Home with their current README screenshot sets.
-- **V6 internal linking:** connected Field Notes, Lab experiments, and Work case studies with related-link sections plus related-page schema hints so visitors and crawlers can follow the Journal -> Lab -> Work loop.
-- **V7 live validation:** checked the deployed site for route health, sitemap availability, robots availability, share-card availability, live bundle freshness, and the remaining SPA metadata caveat.
-- **V8 static SEO prerender:** added a build-time route generator that creates static HTML files for all public sitemap routes with route-specific metadata, canonical URLs, structured data, fallback content, and internal links before React loads.
-- **V9 metadata validation:** added a reusable live SEO validator, confirmed all sitemap routes, verified route-specific metadata and structured data, checked social image availability, and logged the first Search Console indexing request.
-- **V10 breadcrumbs and performance:** added BreadcrumbList structured data across non-home routes, upgraded the live SEO validator to enforce breadcrumb quality, added a performance budget script, and created a public content release checklist.
-
-Current repository status: the sitemap and prerender build cover **27 public routes**, including 13 English Field Notes, two Spanish notes, three Work case studies, and their index/static pages. The build creates route-specific metadata, structured data, and a limited static fallback; the complete article and interactive UI mount in the browser using React `createRoot`. This is not React hydration or full article server-side rendering. Historical live-validation reports below remain dated evidence; the current production deployment has not been revalidated by this documentation update.
-
-Owner-side indexing work remains in Google Search Console: use URL Inspection and request indexing for priority pages after verifying deployment.
-
-See [`docs/seo/seo-progress-log.md`](docs/seo/seo-progress-log.md), [`docs/seo/live-validation-2026-08-31.md`](docs/seo/live-validation-2026-08-31.md), [`docs/seo/static-prerender-2026-08-31.md`](docs/seo/static-prerender-2026-08-31.md), [`docs/seo/metadata-validation-2026-08-31.md`](docs/seo/metadata-validation-2026-08-31.md), [`docs/seo/performance-and-breadcrumbs-2026-08-31.md`](docs/seo/performance-and-breadcrumbs-2026-08-31.md), and [`docs/seo/content-release-checklist.md`](docs/seo/content-release-checklist.md) for the completed SEO work, live checks, challenges, and next rollout steps.
-
-For a plain-English technical walkthrough, start with [`docs/architecture/site-walkthrough.md`](docs/architecture/site-walkthrough.md). For operators, React hooks, route parameters, structured data, and common JavaScript/TypeScript patterns used in this repo, use [`docs/architecture/code-glossary.md`](docs/architecture/code-glossary.md). To practice explaining the repo out loud, use [`docs/architecture/explain-the-code-practice-guide.md`](docs/architecture/explain-the-code-practice-guide.md).
+For the rollout history and dated production checks, see the [SEO progress log](docs/seo/seo-progress-log.md). The [content release checklist](docs/seo/content-release-checklist.md) covers build checks, post-deploy validation with `npm run validate:seo`, and indexing requests in Search Console.
 
 ## Current Work
 
