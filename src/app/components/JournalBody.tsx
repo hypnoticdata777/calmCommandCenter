@@ -22,6 +22,7 @@ function inlineContent(text: string) {
 type JournalBodyProps = {
   sections: string[];
   compactImages?: boolean;
+  prominentEmphasis?: boolean;
   imageCaptions?: Readonly<Record<string, string>>;
   subheads: ReadonlySet<string>;
   strongLines: ReadonlySet<string>;
@@ -32,6 +33,7 @@ type ArticleImage = { src: string; alt: string };
 export function JournalBody({
   sections,
   compactImages = false,
+  prominentEmphasis = false,
   imageCaptions = {},
   subheads,
   strongLines,
@@ -57,7 +59,9 @@ export function JournalBody({
 
   return (
     <>
-      <div className="max-w-5xl space-y-7 pb-12">
+      <div className={prominentEmphasis
+        ? "max-w-5xl space-y-7 pb-12 [&_strong]:text-[1.15em] [&_strong]:text-foreground"
+        : "max-w-5xl space-y-7 pb-12"}>
         {/* Strings support HTTPS links and local article images, never raw HTML. */}
         {sections.map((section, index) => {
           const image = section.match(/^!\[([^\]]+)\]\((\/images\/journal\/[a-z0-9-]+\.(?:svg|png|webp))\)$/);
@@ -135,7 +139,9 @@ export function JournalBody({
           }
           if (section.startsWith("### ")) {
             return (
-              <h4 key={index} className="pt-2 text-xl font-bold text-foreground/90 md:text-2xl">
+              <h4 key={index} className={prominentEmphasis
+                ? "pt-2 text-2xl font-bold leading-tight text-foreground md:text-3xl"
+                : "pt-2 text-xl font-bold text-foreground/90 md:text-2xl"}>
                 {inlineContent(section.slice(4))}
               </h4>
             );
@@ -151,8 +157,12 @@ export function JournalBody({
             <p
               key={`${index}-${section}`}
               className={strongLines.has(section)
-                ? "text-xl font-bold leading-[1.75] text-foreground/90 md:text-2xl"
-                : "text-xl leading-[1.75] text-foreground/72 md:text-2xl"}
+                ? prominentEmphasis
+                  ? "text-2xl font-bold leading-snug text-foreground md:text-3xl"
+                  : "text-xl font-bold leading-[1.75] text-foreground/90 md:text-2xl"
+                : prominentEmphasis && section.startsWith("**Why it matters.**")
+                  ? "text-xl leading-[1.75] text-foreground/72 md:text-2xl [&>strong]:text-[1.3em]! [&>strong]:text-red-700! dark:[&>strong]:text-red-400!"
+                  : "text-xl leading-[1.75] text-foreground/72 md:text-2xl"}
             >
               {inlineContent(section)}
             </p>

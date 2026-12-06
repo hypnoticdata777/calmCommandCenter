@@ -1793,6 +1793,7 @@ export function Journal() {
                       sections={entry.sections}
                       imageCaptions={journalImageCaptions}
                       compactImages={["why-automated-fixes-break-production-systems", "caffeine-context-and-ci-cd", "the-economics-of-everyday-decisions"].includes(entry.slug)}
+                      prominentEmphasis={entry.slug === "the-economics-of-everyday-decisions"}
                       subheads={journalSubheads}
                       strongLines={journalStrongLines}
                     />
