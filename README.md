@@ -116,36 +116,38 @@ The repo also includes an interactive requirements brief that separates the two 
 
 ## Current Pages
 
-| Route | Current status |
+Each route links to its page component. Routes that share a component load their content by slug. Edit English Field Notes in [Journal.tsx](src/app/pages/Journal.tsx), Spanish notes in [spanishJournal.ts](src/app/data/spanishJournal.ts), and Work case studies in [workCaseStudies.ts](src/app/data/workCaseStudies.ts). Route patterns are defined in [AppRouter.tsx](src/app/AppRouter.tsx).
+
+| Route and source | Page |
 |---|---|
-| `/` | Home page with brand intro, manifesto copy, three principles, and real CTAs into Journal and Lab |
-| `/journal` | Journal index with field-note entries that feed the lab loop |
-| `/journal/the-hackathon-blew-a-gasket` | Field Note 1 article page |
-| `/journal/the-api-went-dark` | Field Note 2 article page |
-| `/journal/the-picture-frame-was-real` | Field Note 3 article page |
-| `/journal/complete-is-an-astonishingly-ambitious-word` | Field Note 4 article page |
-| `/journal/the-silent-killer-of-property-management-operations` | Field Note 5 article page |
-| `/journal/thursday-night-chaos-git-bouncers-and-the-illusion-of-freedom` | Field Note 6 article page |
-| `/journal/the-ghost-house-and-the-math-boogeyman` | Field Note 7 article page |
-| `/journal/dont-hire-another-laptop-fix-the-lockfile` | Field Note 8 article page |
-| `/journal/a-dashboard-hoards-data-a-command-center-assigns-reality` | Field Note 9 article page |
-| `/journal/emailvault-needed-boundaries` | Field Note 10 article page |
-| `/journal/why-automated-fixes-break-production-systems` | Field Note 11: dependency fixes and invitation boundaries |
-| `/journal/caffeine-context-and-ci-cd` | Field Note 12: runner drift, browser tests, and operational verification |
-| `/journal/the-economics-of-everyday-decisions` | Field Note 13: operational effectiveness, maintenance economics, and backup verification |
-| `/es` | Spanish home page |
-| `/es/contacto` | Spanish contact page |
-| `/es/notas/un-dashboard-acumula-datos-un-centro-de-comando-asigna-realidad` | Spanish Nota 1 article page |
-| `/es/notas` | Spanish notes index with Nota 2 and Nota 1 |
-| `/es/notas/emailvault-necesitaba-fronteras` | Nota 2: EmailVault, Gmail OAuth, and preservation boundaries |
-| `/lab` | Testing shelf for m3ldSync, VendorRadar, and experiments that have not earned Work yet |
-| `/work` | Case studies shipped: PM Ops Map, TechSync Ops, and TurnFlow Home |
-| `/work/pm-ops-map` | PM Ops Map case study page |
-| `/work/techsync-ops` | TechSync Ops case study page |
-| `/work/turnflow-home` | TurnFlow Home case study page |
-| `/about` | Developed about page explaining the thinking behind the site |
-| `/contact` | Email-first contact page with GitHub as a secondary link |
-| `*` | 404 page for unknown routes |
+| [`/`](src/app/App.tsx) | Home page with brand intro, manifesto copy, three principles, and real CTAs into Journal and Lab |
+| [`/journal`](src/app/pages/Journal.tsx) | Field Notes index with in-place previews and links to full articles |
+| [`/journal/the-hackathon-blew-a-gasket`](src/app/pages/JournalEntry.tsx) | Field Note 1 article page |
+| [`/journal/the-api-went-dark`](src/app/pages/JournalEntry.tsx) | Field Note 2 article page |
+| [`/journal/the-picture-frame-was-real`](src/app/pages/JournalEntry.tsx) | Field Note 3 article page |
+| [`/journal/complete-is-an-astonishingly-ambitious-word`](src/app/pages/JournalEntry.tsx) | Field Note 4 article page |
+| [`/journal/the-silent-killer-of-property-management-operations`](src/app/pages/JournalEntry.tsx) | Field Note 5 article page |
+| [`/journal/thursday-night-chaos-git-bouncers-and-the-illusion-of-freedom`](src/app/pages/JournalEntry.tsx) | Field Note 6 article page |
+| [`/journal/the-ghost-house-and-the-math-boogeyman`](src/app/pages/JournalEntry.tsx) | Field Note 7 article page |
+| [`/journal/dont-hire-another-laptop-fix-the-lockfile`](src/app/pages/JournalEntry.tsx) | Field Note 8 article page |
+| [`/journal/a-dashboard-hoards-data-a-command-center-assigns-reality`](src/app/pages/JournalEntry.tsx) | Field Note 9 article page |
+| [`/journal/emailvault-needed-boundaries`](src/app/pages/JournalEntry.tsx) | Field Note 10 article page |
+| [`/journal/why-automated-fixes-break-production-systems`](src/app/pages/JournalEntry.tsx) | Field Note 11: dependency fixes and invitation boundaries |
+| [`/journal/caffeine-context-and-ci-cd`](src/app/pages/JournalEntry.tsx) | Field Note 12: runner drift, browser tests, and operational verification |
+| [`/journal/the-economics-of-everyday-decisions`](src/app/pages/JournalEntry.tsx) | Field Note 13: Busy Isn’t a KPI. Here’s What to Measure Instead. |
+| [`/es`](src/app/pages/es/SpanishHome.tsx) | Spanish home page |
+| [`/es/contacto`](src/app/pages/es/SpanishContact.tsx) | Spanish contact page |
+| [`/es/notas/un-dashboard-acumula-datos-un-centro-de-comando-asigna-realidad`](src/app/pages/es/SpanishJournalEntry.tsx) | Spanish Nota 1 article page |
+| [`/es/notas`](src/app/pages/es/SpanishJournal.tsx) | Spanish notes index with Nota 2 and Nota 1 |
+| [`/es/notas/emailvault-necesitaba-fronteras`](src/app/pages/es/SpanishJournalEntry.tsx) | Nota 2: EmailVault, Gmail OAuth, and preservation boundaries |
+| [`/lab`](src/app/pages/Lab.tsx) | Testing shelf for m3ldSync, VendorRadar, and experiments that have not earned Work yet |
+| [`/work`](src/app/pages/Work.tsx) | Case studies shipped: PM Ops Map, TechSync Ops, and TurnFlow Home |
+| [`/work/pm-ops-map`](src/app/pages/WorkCaseStudy.tsx) | PM Ops Map case study page |
+| [`/work/techsync-ops`](src/app/pages/WorkCaseStudy.tsx) | TechSync Ops case study page |
+| [`/work/turnflow-home`](src/app/pages/WorkCaseStudy.tsx) | TurnFlow Home case study page |
+| [`/about`](src/app/pages/About.tsx) | Developed about page explaining the thinking behind the site |
+| [`/contact`](src/app/pages/Contact.tsx) | Email-first contact page with GitHub as a secondary link |
+| [`*`](src/app/pages/NotFound.tsx) | 404 page for unknown routes |
 
 ## What's Working
 
