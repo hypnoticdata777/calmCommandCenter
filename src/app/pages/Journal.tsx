@@ -1402,6 +1402,7 @@ export const journalEntries = [
     "slug": "the-economics-of-everyday-decisions",
     "title": "Busy Isn’t a KPI. Here’s What to Measure Instead.",
     "readTime": "8 min read",
+    "approximateWordCount": 1870,
     "type": "Operations × Economics × Engineering",
     "date": "Dec 2, 2026",
     "dateISO": "2026-12-02",
@@ -1634,14 +1635,8 @@ export const journalStrongLines = new Set([
 export function Journal() {
   const [openEntry, setOpenEntry] = useState<string | null>(null);
 
-  function scrollToEntry(entryIndex: number) {
-    document
-      .getElementById(`journal-entry-${entryIndex}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
   return (
-    <main className="min-h-screen text-foreground px-6 py-28 sm:px-8 sm:py-32 relative z-10">
+    <main className="min-h-screen text-foreground px-5 pt-20 pb-16 sm:px-10 sm:pt-28 lg:px-16 relative z-10">
       <Seo
         title="Journal | Remote Operations, Software Builds, and Field Notes"
         description="Field notes from h777 on remote operations, workflow software, PropTech builds, handoffs, proof, and lessons from the messy middle."
@@ -1681,15 +1676,14 @@ export function Journal() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeIn" }}
-        className="mx-auto w-full max-w-5xl space-y-16"
+        className="w-full max-w-5xl space-y-6 text-left sm:space-y-9"
       >
-        <header className="max-w-3xl space-y-7 text-left">
-          <p className="text-brand/60 text-sm tracking-widest uppercase">Journal</p>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-wide leading-tight">
+        <header className="max-w-3xl space-y-2 sm:space-y-3">
+          <p className="text-brand text-sm font-semibold tracking-widest uppercase">Journal</p>
+          <h1 className="text-4xl font-bold leading-none tracking-tight sm:text-5xl lg:text-6xl">
             Field notes from the messy middle.
           </h1>
-          <div className="h-px bg-foreground/10 w-28" />
-          <p className="max-w-2xl text-lg leading-[1.8] tracking-wide text-foreground/55 md:text-xl">
+          <p className="max-w-2xl text-lg font-semibold leading-snug text-foreground/85 sm:text-2xl">
             Writing about remote operations, high-stakes handoffs, PropTech,
             tool builds, lessons from shipping, and the occasional vent that
             becomes a case study.
@@ -1697,92 +1691,60 @@ export function Journal() {
         </header>
 
         <div className="border-y border-foreground/10">
-          {journalEntries.map((entry, index) => {
+          {journalEntries.map((entry) => {
             const isComingSoon = entry.comingSoon;
-            const isOpen = openEntry === entry.title && !isComingSoon;
+            const isOpen = openEntry === entry.slug && !isComingSoon;
+            const previewId = `journal-preview-${entry.slug}`;
 
             return (
-              <motion.article
-                id={`journal-entry-${index}`}
-                key={entry.title}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1,
-                  delay: 0.15 + index * 0.12,
-                  ease: "easeIn",
-                }}
-                className={`scroll-mt-24 border-b border-foreground/10 last:border-b-0 ${
-                  isComingSoon ? "opacity-55" : ""
-                }`}
+              <article
+                key={entry.slug}
+                className="border-b border-foreground/10 last:border-b-0"
               >
-                <div
-                  className={`grid w-full gap-5 py-7 text-left md:grid-cols-[11rem_1fr_8rem] ${
-                    isComingSoon ? "cursor-default" : ""
-                  }`}
-                >
-                  <button
-                    type="button"
-                    disabled={isComingSoon}
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenEntry(isOpen ? null : entry.title)}
-                    className="group grid gap-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 md:col-span-2 md:grid-cols-[11rem_1fr]"
-                  >
-                    <div className="space-y-2">
-                      <p className="text-sm tracking-widest uppercase text-brand/55">
-                        {entry.label}
-                        {entry.date ? ` / ${entry.date}` : ""}
-                      </p>
-                      <p className="text-xs uppercase tracking-[0.24em] text-foreground/35">
-                        {entry.type}
-                      </p>
-                    </div>
-
-                    <div className="space-y-3">
-                      <h2
-                        className={`text-2xl sm:text-3xl font-bold leading-snug tracking-wide transition-colors ${
-                          isComingSoon
-                            ? "text-foreground/45"
-                            : "text-foreground group-hover:text-brand"
-                        }`}
-                      >
-                        {entry.title}
-                      </h2>
-                      <p className="text-sm uppercase tracking-[0.24em] text-foreground/35">
-                        {entry.readTime}
-                      </p>
-                    </div>
-                  </button>
-
-                  <div className="flex flex-wrap items-start gap-2 md:justify-end">
+                <div className="grid gap-1.5 py-3.5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-5 sm:py-4">
+                  <p className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground/80 sm:block">
+                    <span className="text-foreground">{entry.label}</span>
+                    <time dateTime={entry.dateISO} className="sm:block">{entry.date}</time>
+                  </p>
+                  <div className="min-w-0 space-y-1.5">
+                    <h2 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                      {entry.title}
+                    </h2>
+                    <p className="max-w-2xl text-base font-semibold leading-snug text-foreground/80">
+                      {entry.excerpt}
+                    </p>
                     {!isComingSoon && (
-                      <>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
+                        <span className="text-foreground/80">{entry.readTime}</span>
                         <button
                           type="button"
-                          onClick={() => setOpenEntry(isOpen ? null : entry.title)}
-                          className="border border-foreground/15 px-3 py-1 font-display text-sm tracking-wide text-foreground/45 transition-colors hover:border-foreground/30 hover:text-foreground/70"
+                          id={`${previewId}-toggle`}
+                          aria-expanded={isOpen}
+                          aria-controls={isOpen ? previewId : undefined}
+                          aria-label={`${isOpen ? "Close preview" : "Preview"}: ${entry.label}`}
+                          onClick={() => setOpenEntry(isOpen ? null : entry.slug)}
+                          className="min-h-11 rounded px-2 text-foreground underline underline-offset-4 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
                         >
-                          {isOpen ? "Close" : "Preview"}
+                          {isOpen ? "Close preview" : "Preview"}
                         </button>
                         <Link
                           to={`/journal/${entry.slug}`}
-                          className="border border-brand/25 px-3 py-1 font-display text-sm tracking-wide text-brand/75 transition-colors hover:bg-brand/10 hover:text-brand"
+                          className="inline-flex min-h-11 items-center rounded px-2 text-foreground underline underline-offset-4 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
                         >
-                          Read
+                          Read full article
                         </Link>
-                      </>
+                      </div>
                     )}
                   </div>
                 </div>
 
                 {isOpen && (
                   <motion.div
-                    onClick={() => scrollToEntry(index)}
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    transition={{ duration: 0.35, ease: "easeInOut" }}
-                    className="cursor-ns-resize space-y-8 overflow-hidden"
-                    title="Click anywhere in the article to return to its header."
+                    id={previewId}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.25 }}
+                    className="space-y-6 border-t border-foreground/10 pb-6 pt-4 sm:ml-[9.25rem]"
                   >
                     <ArticleListenControls
                       title={entry.title}
@@ -1804,9 +1766,19 @@ export function Journal() {
                         links={entry.relatedLinks}
                       />
                     )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        document.getElementById(`${previewId}-toggle`)?.focus();
+                        setOpenEntry(null);
+                      }}
+                      className="min-h-11 rounded text-base font-semibold underline underline-offset-4 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+                    >
+                      Close preview
+                    </button>
                   </motion.div>
                 )}
-              </motion.article>
+              </article>
             );
           })}
         </div>
