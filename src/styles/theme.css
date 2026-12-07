@@ -161,7 +161,7 @@
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
   /* Colores de marca en modo oscuro — rojo */
-  --section-label-color: #f87171;
+  --section-label-color: var(--brand-color);
   --brand-color: #dc2626;
   --blob-rgb: 220, 38, 38;
   --blob-tint: #1a0505;
@@ -345,7 +345,7 @@
 .section-label {
   color: var(--section-label-color);
   font-family: 'Playfair Display', serif;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.06em;
@@ -354,6 +354,6 @@
 
 @media (min-width: 40rem) {
   .section-label {
-    font-size: 1rem;
+    font-size: 1.125rem;
   }
 }
