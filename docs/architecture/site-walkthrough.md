@@ -401,7 +401,7 @@ articles/media and the [SEO progress log](../seo/seo-progress-log.md) for chrono
 ## 12. Supporting Documents
 
 - [README](../../README.md): onboarding, current routes, downloads, and project status.
-- [Code glossary](code-glossary.md): definitions and code patterns.
+- [Code glossary](code-glossary.md): definitions and code patterns, including [section labels and heading hierarchy](code-glossary.md#section-labels-and-heading-hierarchy).
 - [Problem / algorithm / pseudocode / flowchart](problem-algorithm-pseudocode-flowchart.md): teaching companion.
 - [Explain-the-code practice guide](explain-the-code-practice-guide.md): presentation drills.
 - [FN 12 release record](../seo/field-note-12-2026-11-09.md): source provenance and original publication checks.

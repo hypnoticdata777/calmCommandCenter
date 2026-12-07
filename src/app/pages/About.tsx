@@ -99,7 +99,7 @@ export function About() {
             transition={{ duration: 1, ease: "easeIn" }}
             className="space-y-8"
           >
-            <p className="text-brand/60 text-sm tracking-widest uppercase">
+            <p className="section-label">
               About
             </p>
 

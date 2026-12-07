@@ -49,7 +49,7 @@ const overviewCopy: Record<
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <p className="text-brand/60 text-sm tracking-widest uppercase">
+    <p className="section-label">
       {children}
     </p>
   );

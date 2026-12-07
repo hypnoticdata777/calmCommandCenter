@@ -153,6 +153,15 @@ export function JournalBody({
               </h3>
             );
           }
+          const whyItMatters = "**Why it matters.** ";
+          if (prominentEmphasis && section.startsWith(whyItMatters)) {
+            return (
+              <p key={index} className="text-xl leading-[1.75] text-foreground/72 md:text-2xl">
+                <span className="section-label mb-1 block">Why it matters.</span>
+                {inlineContent(section.slice(whyItMatters.length))}
+              </p>
+            );
+          }
           return (
             <p
               key={`${index}-${section}`}
@@ -160,9 +169,7 @@ export function JournalBody({
                 ? prominentEmphasis
                   ? "text-2xl font-bold leading-snug text-foreground md:text-3xl"
                   : "text-xl font-bold leading-[1.75] text-foreground/90 md:text-2xl"
-                : prominentEmphasis && section.startsWith("**Why it matters.**")
-                  ? "text-xl leading-[1.75] text-foreground/72 md:text-2xl [&>strong]:text-[1.3em]! [&>strong]:text-red-700! dark:[&>strong]:text-red-400!"
-                  : "text-xl leading-[1.75] text-foreground/72 md:text-2xl"}
+                : "text-xl leading-[1.75] text-foreground/72 md:text-2xl"}
             >
               {inlineContent(section)}
             </p>

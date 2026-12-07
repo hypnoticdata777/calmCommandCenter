@@ -43,7 +43,7 @@ export function SpanishHome() {
         className="mx-auto flex w-full max-w-6xl flex-col gap-20"
       >
         <div className="max-w-4xl space-y-8">
-          <p className="text-brand/60 text-sm tracking-widest uppercase">
+          <p className="section-label">
             {copy.eyebrow}
           </p>
 
@@ -89,7 +89,7 @@ export function SpanishHome() {
 
         <section className="grid gap-12 border-t border-foreground/10 pt-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="space-y-5">
-            <p className="text-brand/60 text-sm tracking-widest uppercase">
+            <p className="section-label">
               Para quien
             </p>
             <h2 className="text-3xl font-bold leading-tight tracking-wide md:text-4xl">

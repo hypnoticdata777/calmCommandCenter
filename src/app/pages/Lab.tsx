@@ -266,7 +266,7 @@ const relatedLinks = [
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <p className="text-brand/60 text-sm tracking-widest uppercase">
+    <p className="section-label">
       {children}
     </p>
   );
@@ -296,7 +296,7 @@ function FlowChart({ steps }: { steps: string[] }) {
 function PlainList({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="border border-foreground/10 bg-background/30 p-5">
-      <p className="text-xs uppercase tracking-[0.22em] text-brand/55">
+      <p className="section-label">
         {title}
       </p>
       <ol className="mt-4 space-y-3">
@@ -318,8 +318,8 @@ function PlainList({ title, items }: { title: string; items: string[] }) {
 
 function CodeBlock({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div className="border border-foreground/10 bg-background/35 p-5">
-      <p className="text-xs uppercase tracking-[0.22em] text-foreground/38">
+    <div className="min-w-0 border border-foreground/10 bg-background/35 p-5">
+      <p className="section-label">
         {title}
       </p>
       <pre className="mt-4 overflow-x-auto whitespace-pre-wrap font-mono text-sm leading-relaxed text-foreground/72">
@@ -352,7 +352,7 @@ function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
 
         <div className="grid content-start gap-5">
           <div className="border-l border-brand/35 pl-5">
-            <p className="text-xs uppercase tracking-[0.22em] text-brand/55">
+            <p className="section-label">
               Analogy
             </p>
             <p className="mt-3 text-xl leading-loose text-foreground/78">
@@ -361,7 +361,7 @@ function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
           </div>
 
           <div className="border-l border-foreground/10 pl-5">
-            <p className="text-xs uppercase tracking-[0.22em] text-foreground/38">
+            <p className="section-label">
               Why it matters
             </p>
             <p className="mt-3 text-lg leading-loose text-foreground/68">
@@ -377,7 +377,7 @@ function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
       </div>
 
       <div className="space-y-4">
-        <p className="text-xs uppercase tracking-[0.22em] text-foreground/38">
+        <p className="section-label">
           Flowchart
         </p>
         <FlowChart steps={item.flow} />
@@ -387,7 +387,7 @@ function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
         <CodeBlock title="Tiny code-shaped example" lines={item.code} />
         {item.workHref && (
           <div className="border border-foreground/10 p-5">
-            <p className="text-xs uppercase tracking-[0.22em] text-brand/55">
+            <p className="section-label">
               Full circle
             </p>
             <p className="mt-4 text-lg leading-loose text-foreground/68">
@@ -404,7 +404,7 @@ function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
         )}
         {item.links && (
           <div className="border border-foreground/10 p-5">
-            <p className="text-xs uppercase tracking-[0.22em] text-brand/55">
+            <p className="section-label">
               Lab proof
             </p>
             <p className="mt-4 text-lg leading-loose text-foreground/68">
@@ -518,7 +518,7 @@ export function Lab() {
                   href={`#${item.slug}`}
                   className="group border border-brand/20 bg-brand/5 p-5 transition-colors hover:border-brand/45 hover:bg-brand/10"
                 >
-                  <p className="text-xs uppercase tracking-[0.22em] text-brand/60">
+                  <p className="section-label">
                     {item.status}
                   </p>
                   <h3 className="mt-4 font-display text-xl leading-snug text-foreground/88">

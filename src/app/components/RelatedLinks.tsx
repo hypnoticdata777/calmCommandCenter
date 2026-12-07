@@ -21,7 +21,7 @@ export function RelatedLinks({ eyebrow, title, links }: RelatedLinksProps) {
       onClick={(event) => event.stopPropagation()}
     >
       <div className="mb-6 space-y-3">
-        <p className="font-display text-sm uppercase tracking-[0.24em] text-brand/60">
+        <p className="section-label">
           {eyebrow}
         </p>
         <h2 className="text-2xl font-bold leading-tight tracking-wide text-foreground/85 md:text-3xl">
@@ -36,7 +36,7 @@ export function RelatedLinks({ eyebrow, title, links }: RelatedLinksProps) {
             to={link.href}
             className="group border border-foreground/10 px-5 py-4 transition-colors hover:border-brand/35 hover:bg-brand/5"
           >
-            <span className="block font-display text-sm uppercase tracking-[0.2em] text-brand/55">
+            <span className="section-label block">
               {link.label}
             </span>
             <span className="mt-3 block text-lg font-bold leading-snug text-foreground/72 transition-colors group-hover:text-foreground">

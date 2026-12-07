@@ -86,8 +86,11 @@ export function SpanishJournalEntry() {
           </Link>
 
           <div className="space-y-3">
-            <p className="text-sm uppercase tracking-widest text-brand/60">
-              {entry.label} / {entry.date}
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="section-label">{entry.label}</span>
+              <time dateTime={entry.dateISO} className="text-sm font-semibold text-foreground/80">
+                {entry.date}
+              </time>
             </p>
             <p className="text-xs uppercase tracking-[0.24em] text-foreground/35">
               {entry.type} / {entry.readTime}
