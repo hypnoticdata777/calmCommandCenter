@@ -340,6 +340,7 @@
 */
 
 
+/* Keep label color tied to the active theme accent. */
 .section-label {
   color: var(--brand-color);
   font-family: 'Playfair Display', serif;

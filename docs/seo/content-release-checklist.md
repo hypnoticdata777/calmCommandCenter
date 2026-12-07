@@ -88,6 +88,8 @@ Last reconciled: November 10, 2026. See the [architecture/topology reference](..
 
 ## Review, Deploy, and Roll Back
 
+- For shared style changes, review light and dark mode on a phone and desktop. For section labels, use Journal and Lab and confirm the [Section label theme check](../../.github/workflows/section-label-theme.yml) passes.
+
 - Preserve unrelated local/untracked work; stage explicit files.
 - Commit and push the working branch, review a PR into `main`, and merge through the repository workflow.
 - Confirm hosting deployment separately. Existing nested pages and static assets must be served before SPA fallback; inspect actual HTTP responses rather than assuming host precedence.

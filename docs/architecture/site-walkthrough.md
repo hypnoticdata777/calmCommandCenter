@@ -348,7 +348,7 @@ npm run validate:seo
 
 Previous Playwright/Chromium checks covered 1440px and 390px viewports, captions,
 loaded images, full-size links, modal focus/closing/scroll behavior, and overflow.
-Those were temporary scripts, not committed browser-test infrastructure. Recheck
+Those historical checks used temporary scripts. The committed section-label check covers theme accents on Journal and Lab. Recheck
 these interactions after UI changes. Speech behavior and comprehensive accessibility
 coverage were not established by those checks.
 
@@ -393,8 +393,7 @@ articles/media and the [SEO progress log](../seo/seo-progress-log.md) for chrono
 - Generated cards, archives, and social kits were produced with temporary tooling;
   the repository does not contain a complete asset-regeneration pipeline.
 - A native image modal depends on modern browser `<dialog>` support.
-- The source has no portfolio-specific CI workflow in `.github/workflows/` at this
-  inspection; checks described here are npm scripts/manual release procedures.
+- The section-label theme workflow runs the production build and browser color check on pull requests.
 - HTML files in `docs/next-steps/` are proposals/review assets, not automatically public
   application routes. `public/downloads/` files are intentionally served static assets.
 
