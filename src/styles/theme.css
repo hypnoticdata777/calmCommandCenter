@@ -94,6 +94,7 @@
 
   /* ---- COLOR DE MARCA (acento principal de la app) ---- */
   /* Este color cambia entre modo claro y oscuro para mantener el tono de la app */
+  --section-label-color: #b91c1c;
   --brand-color: #0e7490;    /* cian oscuro — acento principal en modo claro */
   --blob-rgb: 14, 116, 144;  /* canales R,G,B de --brand-color para usarlos en rgba() */
   --blob-tint: #040f11;      /* tinte ambiental del fondo animado en modo claro */
@@ -160,6 +161,7 @@
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
   /* Colores de marca en modo oscuro — rojo */
+  --section-label-color: #f87171;
   --brand-color: #dc2626;
   --blob-rgb: 220, 38, 38;
   --blob-tint: #1a0505;
@@ -338,3 +340,20 @@
   variable aquí y se propaga automáticamente a todos los componentes.
   ============================================================
 */
+
+
+.section-label {
+  color: var(--section-label-color);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .section-label {
+    font-size: 1rem;
+  }
+}

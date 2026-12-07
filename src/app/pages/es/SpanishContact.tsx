@@ -41,7 +41,7 @@ export function SpanishContact() {
         className="mx-auto grid w-full max-w-6xl gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.7fr)] lg:items-start"
       >
         <div className="max-w-3xl space-y-8">
-          <p className="text-brand/60 text-sm tracking-widest uppercase">
+          <p className="section-label">
             {copy.eyebrow}
           </p>
 
@@ -77,7 +77,7 @@ export function SpanishContact() {
         </div>
 
         <aside className="border border-foreground/10 bg-background/40 px-6 py-6">
-          <p className="text-brand/60 text-sm tracking-widest uppercase">
+          <p className="section-label">
             Temas utiles
           </p>
           <div className="mt-6 grid gap-4">

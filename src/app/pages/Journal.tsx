@@ -1679,7 +1679,7 @@ export function Journal() {
         className="w-full max-w-5xl space-y-6 text-left sm:space-y-9"
       >
         <header className="max-w-3xl space-y-2 sm:space-y-3">
-          <p className="text-brand text-sm font-semibold tracking-widest uppercase">Journal</p>
+          <p className="section-label">Journal</p>
           <h1 className="text-4xl font-bold leading-none tracking-tight sm:text-5xl lg:text-6xl">
             Field notes from the messy middle.
           </h1>
@@ -1703,7 +1703,7 @@ export function Journal() {
               >
                 <div className="grid gap-1.5 py-3.5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-5 sm:py-4">
                   <p className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground/80 sm:block">
-                    <span className="text-foreground">{entry.label}</span>
+                    <span className="section-label">{entry.label}</span>
                     <time dateTime={entry.dateISO} className="sm:block">{entry.date}</time>
                   </p>
                   <div className="min-w-0 space-y-1.5">

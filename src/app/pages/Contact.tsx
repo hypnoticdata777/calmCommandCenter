@@ -42,7 +42,7 @@ export function Contact() {
         transition={{ duration: 1, ease: "easeIn" }}
         className="text-center space-y-6 max-w-xl"
       >
-        <p className="text-brand/60 text-sm tracking-widest uppercase">Contact</p>
+        <p className="section-label">Contact</p>
         <h1 className="text-4xl font-bold tracking-wide leading-tight">
           Bring me the messy part.
         </h1>

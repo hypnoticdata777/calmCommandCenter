@@ -29,7 +29,7 @@ export function NotFound() {
         transition={{ duration: 1, ease: "easeIn" }}
         className="text-center space-y-6 max-w-xl"
       >
-        <p className="text-brand/60 text-sm tracking-widest uppercase">404</p>
+        <p className="section-label">404</p>
         <h1 className="text-4xl font-bold tracking-wide leading-tight">
           Nothing here.
         </h1>

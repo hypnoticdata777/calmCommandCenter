@@ -413,3 +413,16 @@ A browser modal element opened with `showModal()`. Journal image buttons open it
 ### Historical verification
 
 A recorded source-repository test result is evidence from that run, not proof that the current checkout or production site was tested again. A pushed commit, a merged PR, and a completed deployment are separate events.
+
+
+## Section labels and heading hierarchy
+
+A **section label**, sometimes called an **eyebrow**, is the short identifier above a heading or callout. Examples include Journal, Field Note 13, Lab POC / m3ldSync, Analogy, and Why it matters. Use the shared `section-label` class defined in [theme.css](../../src/styles/theme.css).
+
+| Element | Font and style | Placement |
+|---|---|---|
+| Section label | Playfair Display with a serif fallback, weight 700, uppercase, 0.06em tracking, 1.25 line height, 15px below 640px and 16px from 640px. Red #f87171 in dark mode and #b91c1c in light mode. | Put it directly above the heading or callout text, aligned to its left edge. Keep the gap tight and allow long labels to wrap. |
+| Page or article title | Playfair Display, with the page’s heading size and primary foreground color. | Use the appropriate heading level below the label. |
+| Publication date and reading time | Neutral text in the surrounding metadata style. | Place the date below the Field Note label on desktop list rows. On phones they can share a line when space allows. Keep reading time near the article actions or header metadata. |
+
+Use the same label style for English and Spanish content. A page that opens directly with a title can keep that structure. Keep links and navigation in their existing interactive styles. To change label typography site-wide, update the shared CSS and check the Journal, Lab, and Work layouts in both themes at narrow and wide widths.

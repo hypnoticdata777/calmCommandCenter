@@ -54,7 +54,7 @@ export function SpanishJournal() {
         className="mx-auto w-full max-w-5xl space-y-16"
       >
         <header className="max-w-3xl space-y-7 text-left">
-          <p className="text-brand/60 text-sm tracking-widest uppercase">Notas</p>
+          <p className="section-label">Notas</p>
           <h1 className="text-4xl md:text-6xl font-bold tracking-wide leading-tight">
             Notas para ordenar el caos operativo.
           </h1>
@@ -91,8 +91,11 @@ export function SpanishJournal() {
                     className="group grid gap-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 md:col-span-2 md:grid-cols-[11rem_1fr]"
                   >
                     <div className="space-y-2">
-                      <p className="text-sm tracking-widest uppercase text-brand/55">
-                        {entry.label} / {entry.date}
+                      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 md:block">
+                        <span className="section-label">{entry.label}</span>
+                        <time dateTime={entry.dateISO} className="text-sm text-foreground/80 md:block">
+                          {entry.date}
+                        </time>
                       </p>
                       <p className="text-xs uppercase tracking-[0.24em] text-foreground/35">
                         {entry.type}
