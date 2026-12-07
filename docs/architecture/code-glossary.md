@@ -421,7 +421,7 @@ A **section label**, sometimes called an **eyebrow**, is the short identifier ab
 
 | Element | Font and style | Placement |
 |---|---|---|
-| Section label | Playfair Display with a serif fallback, weight 700, uppercase, 0.06em tracking, 1.25 line height, 17px below 640px and 18px from 640px. Original brand red #dc2626 in dark mode and deep red #b91c1c in light mode. | Put it directly above the heading or callout text, aligned to its left edge. Keep the gap tight and allow long labels to wrap. |
+| Section label | Playfair Display with a serif fallback, weight 700, uppercase, 0.06em tracking, 1.25 line height, 17px below 640px and 18px from 640px. Uses the theme accent, red #dc2626 in dark mode and blue #0e7490 in light mode. | Put it directly above the heading or callout text, aligned to its left edge. Keep the gap tight and allow long labels to wrap. |
 | Page or article title | Playfair Display, with the page’s heading size and primary foreground color. | Use the appropriate heading level below the label. |
 | Publication date and reading time | Neutral text in the surrounding metadata style. | Place the date below the Field Note label on desktop list rows. On phones they can share a line when space allows. Keep reading time near the article actions or header metadata. |
 
