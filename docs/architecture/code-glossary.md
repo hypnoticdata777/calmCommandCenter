@@ -426,3 +426,5 @@ A **section label**, sometimes called an **eyebrow**, is the short identifier ab
 | Publication date and reading time | Neutral text in the surrounding metadata style. | Place the date below the Field Note label on desktop list rows. On phones they can share a line when space allows. Keep reading time near the article actions or header metadata. |
 
 Use the same label style for English and Spanish content. A page that opens directly with a title can keep that structure. Keep links and navigation in their existing interactive styles. To change label typography site-wide, update the shared CSS and check the Journal, Lab, and Work layouts in both themes at narrow and wide widths.
+
+The theme owns the label color through `--brand-color`. Adjust shared typography in `.section-label` and keep page-level color overrides out of label markup. The [Section label theme check](../../.github/workflows/section-label-theme.yml) verifies the rendered colors on Journal and Lab for each pull request.

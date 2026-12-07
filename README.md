@@ -389,6 +389,6 @@ npm run build:check
 npm run validate:performance
 ```
 
-The suite currently has nine tests; it covers content relationships, safe rendering, captions, original links, and referenced image signatures. Previous desktop/mobile interaction checks were temporary Playwright scripts, not a committed browser-test suite. Recheck dialogs, captions, speech, and full-size links manually or with a browser after UI changes.
+The suite currently has nine tests; it covers content relationships, safe rendering, captions, original links, and referenced image signatures. The [Section label theme check](.github/workflows/section-label-theme.yml) runs on pull requests. To run it locally, install Chromium with `npx playwright-core install chromium`, build the site, and run `npm run test:theme`. Previous desktop/mobile interaction checks used temporary Playwright scripts. Recheck dialogs, captions, speech, and full-size links manually or with a browser after UI changes.
 
 Use the existing `work` branch review workflow: commit, push, open/review a PR to `main`, merge, then verify the hosting deployment and run `npm run validate:seo`. A pushed commit or passing build is not production verification. See the [content release checklist](docs/seo/content-release-checklist.md).
