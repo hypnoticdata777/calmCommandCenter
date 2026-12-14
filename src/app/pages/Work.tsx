@@ -5,6 +5,7 @@ import { workCaseStudies, type WorkCaseStudy } from "../data/workCaseStudies";
 
 function ProjectCard({ study }: { study: WorkCaseStudy }) {
   const image = study.images?.[0];
+  const caseStudyPath = `/work/${study.slug}`;
 
   return (
     <article className="grid min-w-0 gap-6 border-t border-foreground/10 py-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-center lg:gap-10">
@@ -13,7 +14,7 @@ function ProjectCard({ study }: { study: WorkCaseStudy }) {
         <h2 className="text-3xl font-bold leading-tight md:text-5xl">{study.name}</h2>
         <p className="text-lg leading-relaxed text-foreground/75">{study.description}</p>
         <Link
-          to={`/work/${study.slug}`}
+          to={caseStudyPath}
           aria-label={`Read case study: ${study.name}`}
           className="inline-flex min-h-11 items-center border border-brand/40 bg-brand/5 px-5 py-2 font-display text-sm font-semibold text-brand hover:bg-brand/15"
         >
@@ -22,20 +23,26 @@ function ProjectCard({ study }: { study: WorkCaseStudy }) {
       </div>
 
       {image && (
-        <figure className="min-w-0 overflow-hidden border border-foreground/15 bg-background/70">
-          <figcaption className="border-b border-foreground/10 px-4 py-2 text-sm font-semibold text-foreground/75">
-            Product preview · {image.title}
-          </figcaption>
-          <img
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            className="aspect-[16/10] w-full object-contain"
-            decoding="async"
-            loading="lazy"
-          />
-        </figure>
+        <Link
+          to={caseStudyPath}
+          aria-label={`Open ${study.name} case study`}
+          className="block min-w-0 hover:ring-1 hover:ring-brand/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        >
+          <figure className="min-w-0 overflow-hidden border border-foreground/15 bg-background/70">
+            <figcaption className="border-b border-foreground/10 px-4 py-2 text-sm font-semibold text-foreground/75">
+              Product preview · {image.title}
+            </figcaption>
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              className="aspect-[16/10] w-full object-contain"
+              decoding="async"
+              loading="lazy"
+            />
+          </figure>
+        </Link>
       )}
     </article>
   );
