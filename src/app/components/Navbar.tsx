@@ -10,7 +10,7 @@ import { useTheme } from "next-themes";
 // Theme state is global through ThemeProvider in main.tsx.
 const links = [
   { label: "Journal", to: "/journal" },
-  { label: "Lab", to: "/lab" },
+  { label: "Systems Lab", to: "/lab" },
   { label: "Work", to: "/work" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },

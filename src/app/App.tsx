@@ -136,7 +136,7 @@ export default function App() {
         className="mt-32 flex flex-col items-center gap-5 relative z-10 w-full max-w-md"
       >
         <p className="text-foreground/45 tracking-wide leading-relaxed">
-          The journal contains the thoughts. The lab tests the experiment. Work
+          The journal contains the thoughts. The Systems Lab tests the experiments. Work
           holds the tools that have earned a clearer case study.
         </p>
 
@@ -151,7 +151,7 @@ export default function App() {
             to="/lab"
             className="px-6 py-2.5 border border-foreground/15 text-foreground/70 rounded hover:border-foreground/30 hover:text-foreground transition-colors tracking-wide"
           >
-            Visit Lab
+            Visit Systems Lab
           </Link>
         </div>
       </motion.div>

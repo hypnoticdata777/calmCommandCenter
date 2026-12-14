@@ -122,7 +122,7 @@ Each route links to its page component. Routes that share a component load their
 | [`/es/notas/un-dashboard-acumula-datos-un-centro-de-comando-asigna-realidad`](src/app/pages/es/SpanishJournalEntry.tsx) | Spanish Nota 1 article page |
 | [`/es/notas`](src/app/pages/es/SpanishJournal.tsx) | Spanish notes index with Nota 2 and Nota 1 |
 | [`/es/notas/emailvault-necesitaba-fronteras`](src/app/pages/es/SpanishJournalEntry.tsx) | Nota 2: EmailVault, Gmail OAuth, and preservation boundaries |
-| [`/lab`](src/app/pages/Lab.tsx) | Testing shelf for m3ldSync, VendorRadar, and experiments that have not earned Work yet |
+| [`/lab`](src/app/pages/Lab.tsx) | Systems Lab index with expandable threads on product logic and experiments |
 | [`/work`](src/app/pages/Work.tsx) | Case studies shipped: PM Ops Map, TechSync Ops, and TurnFlow Home |
 | [`/work/pm-ops-map`](src/app/pages/WorkCaseStudy.tsx) | PM Ops Map case study page |
 | [`/work/techsync-ops`](src/app/pages/WorkCaseStudy.tsx) | TechSync Ops case study page |
