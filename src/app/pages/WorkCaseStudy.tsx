@@ -37,6 +37,7 @@ export function WorkCaseStudy() {
     return <NotFound />;
   }
 
+  const previewImage = study.images?.[0];
   const { previous, next } = getPreviousAndNext(study.slug);
   const canonicalPath = `/work/${study.slug}`;
   const caseStudyUrl = `https://h777.dev${canonicalPath}`;
@@ -112,7 +113,7 @@ export function WorkCaseStudy() {
         transition={{ duration: 1, ease: "easeIn" }}
         className="mx-auto flex w-full max-w-6xl flex-col gap-20"
       >
-        <header className="max-w-4xl space-y-8 border-b border-foreground/10 pb-12">
+        <header className="space-y-6 border-b border-foreground/10 pb-8 sm:pb-12">
           <Link
             to="/work"
             className="inline-block font-display text-sm tracking-wide text-brand/70 transition-colors hover:text-brand"
@@ -136,18 +137,44 @@ export function WorkCaseStudy() {
           </p>
 
           <div className="flex flex-wrap gap-3">
+            {study.launchLink && (
+              <a
+                href={study.launchLink.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center border border-brand/40 bg-brand/5 px-5 py-2 font-display text-sm font-semibold text-brand hover:bg-brand/15"
+              >
+                {study.launchLink.label}
+              </a>
+            )}
             {study.links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="border border-brand/30 px-4 py-2 font-display text-sm tracking-wide text-brand/85 transition-colors hover:bg-brand/10"
+                className="inline-flex min-h-11 items-center border border-foreground/25 px-4 py-2 font-display text-sm text-foreground/85 hover:border-brand/50 hover:text-brand"
               >
                 {link.label}
               </a>
             ))}
           </div>
+
+          {previewImage && (
+            <figure className="overflow-hidden border border-foreground/15 bg-background/70">
+              <figcaption className="border-b border-foreground/10 px-4 py-3 text-sm font-semibold text-foreground/80">
+                Product preview · {previewImage.title}
+              </figcaption>
+              <img
+                src={previewImage.src}
+                alt={previewImage.alt}
+                width={previewImage.width}
+                height={previewImage.height}
+                className="h-auto w-full"
+                decoding="async"
+              />
+            </figure>
+          )}
         </header>
 
         <section className="grid gap-8 md:grid-cols-5">
