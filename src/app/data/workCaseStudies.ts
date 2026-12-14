@@ -41,6 +41,7 @@ export type WorkCaseStudy = {
   dateModified: string;
   facts: string[];
   links: CaseStudyLink[];
+  launchLink?: CaseStudyLink;
   images?: CaseStudyImage[];
   sections: CaseStudySection[];
   relatedLinks?: CaseStudyRelatedLink[];
@@ -188,11 +189,11 @@ export const workCaseStudies: WorkCaseStudy[] = [
       "Six role-aware work lanes",
       "Synthetic-data testing only",
     ],
+    launchLink: {
+      label: "Open staging app",
+      href: "https://techsync-ops-web.vercel.app",
+    },
     links: [
-      {
-        label: "Staging App",
-        href: "https://techsync-ops-web.vercel.app",
-      },
       {
         label: "API Docs",
         href: "https://techsync-ops-api-lyart.vercel.app/docs",
