@@ -10,7 +10,7 @@ const themeColors = {
 
 const pages = [
   { path: "/journal", labels: ["Journal", "Field Note 1"] },
-  { path: "/lab", labels: ["Lab", "Analogy", "Why it matters"] },
+  { path: "/lab", labels: ["Systems Lab", "Analogy", "Why it matters"] },
 ];
 
 test("Journal and Lab section labels follow the active theme", async (t) => {
@@ -33,6 +33,10 @@ test("Journal and Lab section labels follow the active theme", async (t) => {
       });
       try {
         await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: "domcontentloaded" });
+        if (path === "/lab") {
+          await page.locator("main details summary").first().click();
+          await page.evaluate(() => window.scrollTo(0, 0));
+        }
         if (width < 768) {
           await page.getByRole("button", { name: "Open menu" }).click();
         }

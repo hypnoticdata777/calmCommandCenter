@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { RelatedLinks } from "../components/RelatedLinks";
 import { Seo } from "../components/Seo";
 
@@ -331,20 +332,9 @@ function CodeBlock({ title, lines }: { title: string; lines: string[] }) {
 
 function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
   return (
-    <motion.article
-      id={item.slug}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
-      transition={{ duration: 0.9, ease: "easeIn" }}
-      className="space-y-10 border-t border-foreground/10 pt-12"
-    >
+    <div className="space-y-10 border-t border-foreground/10 px-4 py-6 sm:px-6">
       <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
         <div className="space-y-6">
-          <SectionLabel>{item.eyebrow}</SectionLabel>
-          <h2 className="text-3xl font-bold leading-tight tracking-wide md:text-5xl">
-            {item.title}
-          </h2>
           <p className="text-lg leading-loose text-foreground/68">
             {item.plainProblem}
           </p>
@@ -428,20 +418,30 @@ function AlgorithmPanel({ item }: { item: LabAlgorithm }) {
           </div>
         )}
       </div>
-    </motion.article>
+    </div>
   );
 }
 
 export function Lab() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    const thread = document.getElementById(hash.slice(1));
+    if (thread instanceof HTMLDetailsElement) {
+      thread.open = true;
+      thread.scrollIntoView({ block: "start" });
+    }
+  }, [hash]);
+
   return (
     <main className="relative z-10 min-h-screen px-6 py-28 text-foreground sm:px-8 sm:py-32">
       <Seo
-        title="Lab | h777 Algorithms and Build Thinking"
-        description="The h777 Lab explains how product ideas move from problem to algorithm, pseudocode, flowchart, code, and Work case study."
+        title="Systems Lab | h777 Algorithms and Build Thinking"
+        description="The h777 Systems Lab explains how product ideas move from problem to algorithm, pseudocode, flowchart, code, and Work case study."
         path="/lab"
         breadcrumbs={[
           { name: "h777", path: "/" },
-          { name: "Lab", path: "/lab" },
+          { name: "Systems Lab", path: "/lab" },
         ]}
       />
 
@@ -449,7 +449,7 @@ export function Lab() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: "easeIn" }}
-        className="mx-auto flex w-full max-w-7xl flex-col gap-24"
+        className="mx-auto flex w-full max-w-7xl flex-col gap-12 sm:gap-16"
       >
         <section className="grid gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:items-end">
           <motion.div
@@ -458,7 +458,7 @@ export function Lab() {
             transition={{ duration: 1, ease: "easeIn" }}
             className="space-y-7"
           >
-            <SectionLabel>Lab</SectionLabel>
+            <SectionLabel>Systems Lab</SectionLabel>
 
             <h1 className="text-4xl font-bold leading-tight tracking-wide md:text-6xl">
               How the idea becomes a system.
@@ -504,41 +504,39 @@ export function Lab() {
                 What is being tested right now.
               </h2>
               <p className="text-lg leading-loose text-foreground/64">
-                The Lab is a workbench for product logic before it becomes a
+                The Systems Lab is a workbench for product logic before it becomes a
                 polished case study. Each thread below has a different job:
                 prove the workflow, sharpen the model, or turn field pressure
                 into something another operator can understand.
               </p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid min-w-0 gap-3">
               {algorithms.map((item) => (
-                <a
+                <details
                   key={item.slug}
-                  href={`#${item.slug}`}
-                  className="group border border-brand/20 bg-brand/5 p-5 transition-colors hover:border-brand/45 hover:bg-brand/10"
+                  id={item.slug}
+                  className="group min-w-0 scroll-mt-24 border border-foreground/15 bg-background/35"
                 >
-                  <p className="section-label">
-                    {item.status}
-                  </p>
-                  <h3 className="mt-4 font-display text-xl leading-snug text-foreground/88">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/56">
-                    {item.fit}
-                  </p>
-                  <span className="mt-5 inline-flex font-display text-sm tracking-wide text-brand/75 transition-transform group-hover:translate-x-1">
-                    Open thread -&gt;
-                  </span>
-                </a>
+                  <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 px-4 py-4 hover:bg-brand/5 focus-visible:outline-2 focus-visible:outline-brand sm:px-6">
+                    <span className="min-w-0 space-y-2">
+                      <span className="section-label block">{item.eyebrow}</span>
+                      <span className="block font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                        {item.title}
+                      </span>
+                      <span className="block text-sm leading-relaxed text-foreground/75">{item.fit}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-xl text-brand">
+                      <span className="group-open:hidden">+</span>
+                      <span className="hidden group-open:inline">−</span>
+                    </span>
+                  </summary>
+                  <AlgorithmPanel item={item} />
+                </details>
               ))}
             </div>
           </div>
         </section>
-
-        {algorithms.map((item) => (
-          <AlgorithmPanel key={item.title} item={item} />
-        ))}
 
         <RelatedLinks
           eyebrow="Related paths"
