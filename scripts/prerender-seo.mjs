@@ -162,13 +162,13 @@ function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJourna
   {
     path: "/journal",
     title: "Journal | Remote Operations, Software Builds, and Field Notes",
-    headline: "Field notes from the messy middle.",
+    headline: "Build notes and field notes.",
     description:
       "Field notes from h777 on remote operations, workflow software, PropTech builds, handoffs, proof, and lessons from the messy middle.",
     type: "website",
     section: "Journal",
     paragraphs: [
-      "Writing about remote operations, high-stakes handoffs, PropTech, tool builds, lessons from shipping, and the occasional vent that becomes a case study.",
+      "Build notes trace changes to the software. Field notes examine patterns from operations. Essays connect lessons across work and engineering.",
     ],
     links: journalEntries.map((entry) => entry.path),
     schema: [

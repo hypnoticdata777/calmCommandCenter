@@ -15,6 +15,7 @@ import { Seo } from "../components/Seo";
 export const journalEntries = [
   {
     label: "Field Note 1",
+    category: "Build Note",
     slug: "the-hackathon-blew-a-gasket",
     title: "The Hackathon Blew a Gasket. Page Seven Performed the Autopsy.",
     readTime: "6 min read",
@@ -72,6 +73,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 2",
+    category: "Build Note",
     slug: "the-api-went-dark",
     title: "The API Went Dark For a Minute. Then It Said 'I Was Here The Whole Time.'",
     readTime: "8 min read",
@@ -223,6 +225,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 3",
+    category: "Field Note",
     slug: "the-picture-frame-was-real",
     title: "The Picture Frame Was Real. The Picture Wasn't.",
     readTime: "7 min read",
@@ -381,6 +384,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 4",
+    category: "Field Note",
     slug: "complete-is-an-astonishingly-ambitious-word",
     title: "Complete Is an Astonishingly Ambitious Word.",
     readTime: "6 min read",
@@ -566,6 +570,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 5",
+    category: "Field Note",
     slug: "the-silent-killer-of-property-management-operations",
     title: "The Silent Killer of Property Management Operations",
     readTime: "12 min read",
@@ -731,6 +736,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 6",
+    category: "Build Note",
     slug: "thursday-night-chaos-git-bouncers-and-the-illusion-of-freedom",
     title: "Thursday Night Chaos, Git Bouncers, and the Illusion of Freedom",
     readTime: "7 min read",
@@ -812,6 +818,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 7",
+    category: "Essay",
     slug: "the-ghost-house-and-the-math-boogeyman",
     title: "The Ghost House and the Math Boogeyman",
     readTime: "4 min read",
@@ -902,6 +909,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 8",
+    category: "Field Note",
     slug: "dont-hire-another-laptop-fix-the-lockfile",
     title: "Don't Hire Another Laptop. Fix the Lockfile.",
     readTime: "7 min read",
@@ -1037,6 +1045,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 9",
+    category: "Field Note",
     slug: "a-dashboard-hoards-data-a-command-center-assigns-reality",
     title: "A Dashboard Hoards Data. A Command Center Assigns Reality.",
     readTime: "5 min read",
@@ -1135,6 +1144,7 @@ export const journalEntries = [
   },
   {
     label: "Field Note 10",
+    category: "Build Note",
     slug: "emailvault-needed-boundaries",
     title: "I Thought EmailVault Needed API Keys. It Needed Boundaries.",
     readTime: "7 min read",
@@ -1232,6 +1242,7 @@ export const journalEntries = [
   },
   {
     "label": "Field Note 11",
+    "category": "Build Note",
     "slug": "why-automated-fixes-break-production-systems",
     "title": "Why automated fixes break production systems",
     "readTime": "6 min read",
@@ -1329,6 +1340,7 @@ export const journalEntries = [
   },
   {
     "label": "Field Note 12",
+    "category": "Build Note",
     "slug": "caffeine-context-and-ci-cd",
     "title": "Caffeine, Context, and CI/CD: Engineering Apps as Extensions of Ourselves",
     "readTime": "8 min read",
@@ -1399,6 +1411,7 @@ export const journalEntries = [
   },
   {
     "label": "Field Note 13",
+    "category": "Essay",
     "slug": "the-economics-of-everyday-decisions",
     "title": "Busy Isn’t a KPI. Here’s What to Measure Instead.",
     "readTime": "8 min read",
@@ -1632,8 +1645,21 @@ export const journalStrongLines = new Set([
   "EmailVault is not trying to make email disappear.",
 ]);
 
+const journalFilters = [
+  { value: "All", label: "All" },
+  { value: "Build Note", label: "Build Notes" },
+  { value: "Field Note", label: "Field Notes" },
+  { value: "Essay", label: "Essays" },
+] as const;
+
+type JournalFilter = (typeof journalFilters)[number]["value"];
+
 export function Journal() {
   const [openEntry, setOpenEntry] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<JournalFilter>("All");
+  const visibleEntries = journalEntries.filter(
+    (entry) => activeFilter === "All" || entry.category === activeFilter,
+  );
 
   return (
     <main className="min-h-screen text-foreground px-5 pt-20 pb-16 sm:px-10 sm:pt-28 lg:px-16 relative z-10">
@@ -1681,17 +1707,45 @@ export function Journal() {
         <header className="max-w-3xl space-y-2 sm:space-y-3">
           <p className="section-label">Journal</p>
           <h1 className="text-4xl font-bold leading-none tracking-tight sm:text-5xl lg:text-6xl">
-            Field notes from the messy middle.
+            Build notes and field notes.
           </h1>
           <p className="max-w-2xl text-lg font-semibold leading-snug text-foreground/85 sm:text-2xl">
-            Writing about remote operations, high-stakes handoffs, PropTech,
-            tool builds, lessons from shipping, and the occasional vent that
-            becomes a case study.
+            Build notes trace changes to the software. Field notes examine patterns
+            from operations. Essays connect lessons across work and engineering.
           </p>
         </header>
 
+        <div
+          role="group"
+          aria-label="Filter journal entries by category"
+          className="flex gap-2 overflow-x-auto p-1"
+        >
+          {journalFilters.map(({ value, label }) => {
+            const count = value === "All"
+              ? journalEntries.length
+              : journalEntries.filter((entry) => entry.category === value).length;
+
+            return (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={activeFilter === value}
+                onClick={() => {
+                  if (activeFilter !== value) {
+                    setActiveFilter(value);
+                    setOpenEntry(null);
+                  }
+                }}
+                className="min-h-11 shrink-0 whitespace-nowrap border border-foreground/25 px-3 text-sm font-semibold text-foreground hover:border-brand focus-visible:outline-2 focus-visible:outline-brand aria-pressed:border-brand aria-pressed:bg-brand/10 aria-pressed:text-brand"
+              >
+                {label} <span className="tabular-nums">({count})</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="border-y border-foreground/10">
-          {journalEntries.map((entry) => {
+          {visibleEntries.map((entry) => {
             const isComingSoon = entry.comingSoon;
             const isOpen = openEntry === entry.slug && !isComingSoon;
             const previewId = `journal-preview-${entry.slug}`;
@@ -1705,6 +1759,7 @@ export function Journal() {
                   <p className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground/80 sm:block">
                     <span className="section-label">{entry.label}</span>
                     <time dateTime={entry.dateISO} className="sm:block">{entry.date}</time>
+                    <span className="sm:block">{entry.category}</span>
                   </p>
                   <div className="min-w-0 space-y-1.5">
                     <h2 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
