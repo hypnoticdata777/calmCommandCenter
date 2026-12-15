@@ -53,15 +53,17 @@ async function loadAppData() {
       { spanishSiteCopy },
       { spanishJournalEntries },
       { labThreads },
+      { labProcessSteps },
     ] = await Promise.all([
       vite.ssrLoadModule("/src/app/pages/Journal.tsx"),
       vite.ssrLoadModule("/src/app/data/workCaseStudies.ts"),
       vite.ssrLoadModule("/src/app/data/spanishSiteCopy.ts"),
       vite.ssrLoadModule("/src/app/data/spanishJournal.ts"),
       vite.ssrLoadModule("/src/app/data/labThreads.ts"),
+      vite.ssrLoadModule("/src/app/data/labProcess.ts"),
     ]);
 
-    return { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries, labThreads };
+    return { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries, labThreads, labProcessSteps };
   } finally {
     await vite.close();
   }
@@ -117,7 +119,7 @@ function buildWorkRoutes(workCaseStudies) {
   });
 }
 
-function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJournalEntries, labThreads) {
+function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJournalEntries, labThreads, labProcessSteps) {
   return [
   {
     path: "/",
@@ -307,6 +309,7 @@ function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJourna
       "Not everything here needs to ship. The point is to capture the experiment, test whether it still stands, and decide whether it belongs in Work later.",
     ],
     links: [
+      ...labProcessSteps.map((step) => `/lab/process/${step.slug}`),
       ...labThreads.map((thread) => `/lab/${thread.slug}`),
       "/journal/the-silent-killer-of-property-management-operations",
       "/work/pm-ops-map",
@@ -322,6 +325,29 @@ function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJourna
       },
     ],
   },
+  ...labProcessSteps.map((step, index) => ({
+    path: `/lab/process/${step.slug}`,
+    title: `${step.label} | h777 Systems Lab`,
+    headline: step.label,
+    description: step.intro,
+    type: "website",
+    section: "Systems Lab",
+    paragraphs: [step.title, step.audiencePromise, ...step.examples.map((example) => example.takeaway)],
+    links: [
+      "/lab",
+      ...labProcessSteps
+        .filter((_, i) => Math.abs(i - index) === 1)
+        .map((neighbor) => `/lab/process/${neighbor.slug}`),
+    ],
+    schema: [
+      {
+        "@type": "WebPage",
+        name: step.label,
+        description: step.intro,
+        url: `${siteUrl}/lab/process/${step.slug}`,
+      },
+    ],
+  })),
   ...labThreads.map((thread) => ({
     path: `/lab/${thread.slug}`,
     title: `${thread.title} | h777 Systems Lab`,
@@ -753,14 +779,15 @@ function renderRouteHtml(template, route, assetHead) {
 }
 
 async function main() {
-  const { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries, labThreads } =
+  const { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries, labThreads, labProcessSteps } =
     await loadAppData();
   routes = buildRoutes(
     buildJournalRoutes(journalEntries),
     buildWorkRoutes(workCaseStudies),
     spanishSiteCopy,
     buildSpanishJournalRoutes(spanishJournalEntries),
-    labThreads
+    labThreads,
+    labProcessSteps
   );
 
   const templatePath = path.join(distDir, "index.html");
