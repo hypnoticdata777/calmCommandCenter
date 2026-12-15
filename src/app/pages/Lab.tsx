@@ -1,3 +1,4 @@
+import { labProcessSteps } from "../data/labProcess";
 import { motion } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
@@ -8,34 +9,6 @@ import { labThreads } from "../data/labThreads";
 // PROJECT BEACON
 // Route: "/lab" is the public thinking bench between Journal and Work.
 // Journal tells the story, Lab shows the logic, and Work shows the tool in action.
-
-const loopSteps = [
-  {
-    label: "Problem",
-    detail:
-      "Something keeps repeating, breaking, hiding, or taking too much memory.",
-  },
-  {
-    label: "Algorithm",
-    detail: "Turn the messy situation into repeatable steps and decisions.",
-  },
-  {
-    label: "Pseudocode",
-    detail: "Write the logic in plain words before polishing the interface.",
-  },
-  {
-    label: "Flowchart",
-    detail: "Show where the work starts, where it branches, and where it lands.",
-  },
-  {
-    label: "Code",
-    detail: "Build the smallest useful version and let it expose the next problem.",
-  },
-  {
-    label: "Work",
-    detail: "When the tool can explain itself visually, it becomes a case study.",
-  },
-];
 
 const relatedLinks = [
   {
@@ -121,18 +94,22 @@ export function Lab() {
             transition={{ duration: 1, delay: 0.1, ease: "easeIn" }}
             className="grid gap-3 sm:grid-cols-2"
           >
-            {loopSteps.map((step) => (
-              <article
+            {labProcessSteps.map((step) => (
+              <Link
                 key={step.label}
-                className="border border-foreground/10 bg-background/25 p-4"
+                to={`/lab/process/${step.slug}`}
+                className="group border border-foreground/10 bg-background/25 p-4 transition-colors hover:border-brand/40 hover:bg-brand/5"
               >
-                <h2 className="text-xl font-bold tracking-wide">
+                <h2 className="text-xl font-bold tracking-wide transition-colors group-hover:text-brand">
                   {step.label}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/56">
                   {step.detail}
                 </p>
-              </article>
+                <span className="mt-4 inline-flex font-display text-sm text-brand/75">
+                  Learn more and see examples
+                </span>
+              </Link>
             ))}
           </motion.div>
         </section>

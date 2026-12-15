@@ -109,6 +109,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://h777.dev/lab/process/problem</loc>
+  </url>
+  <url>
+    <loc>https://h777.dev/lab/process/algorithm</loc>
+  </url>
+  <url>
+    <loc>https://h777.dev/lab/process/pseudocode</loc>
+  </url>
+  <url>
+    <loc>https://h777.dev/lab/process/flowchart</loc>
+  </url>
+  <url>
+    <loc>https://h777.dev/lab/process/code</loc>
+  </url>
+  <url>
+    <loc>https://h777.dev/lab/process/work</loc>
+  </url>
+  <url>
     <loc>https://h777.dev/lab/role-aware-maintenance-lanes</loc>
   </url>
   <url>
