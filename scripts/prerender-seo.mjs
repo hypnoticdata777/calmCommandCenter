@@ -52,14 +52,16 @@ async function loadAppData() {
       { workCaseStudies },
       { spanishSiteCopy },
       { spanishJournalEntries },
+      { labThreads },
     ] = await Promise.all([
       vite.ssrLoadModule("/src/app/pages/Journal.tsx"),
       vite.ssrLoadModule("/src/app/data/workCaseStudies.ts"),
       vite.ssrLoadModule("/src/app/data/spanishSiteCopy.ts"),
       vite.ssrLoadModule("/src/app/data/spanishJournal.ts"),
+      vite.ssrLoadModule("/src/app/data/labThreads.ts"),
     ]);
 
-    return { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries };
+    return { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries, labThreads };
   } finally {
     await vite.close();
   }
@@ -115,7 +117,7 @@ function buildWorkRoutes(workCaseStudies) {
   });
 }
 
-function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJournalEntries) {
+function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJournalEntries, labThreads) {
   return [
   {
     path: "/",
@@ -305,6 +307,7 @@ function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJourna
       "Not everything here needs to ship. The point is to capture the experiment, test whether it still stands, and decide whether it belongs in Work later.",
     ],
     links: [
+      ...labThreads.map((thread) => `/lab/${thread.slug}`),
       "/journal/the-silent-killer-of-property-management-operations",
       "/work/pm-ops-map",
       "/work",
@@ -319,6 +322,24 @@ function buildRoutes(journalEntries, workStudies, spanishSiteCopy, spanishJourna
       },
     ],
   },
+  ...labThreads.map((thread) => ({
+    path: `/lab/${thread.slug}`,
+    title: `${thread.title} | h777 Systems Lab`,
+    headline: thread.title,
+    description: thread.fit,
+    type: "website",
+    section: "Systems Lab",
+    paragraphs: [thread.plainProblem, thread.outcome],
+    links: thread.workHref ? ["/lab", thread.workHref] : ["/lab"],
+    schema: [
+      {
+        "@type": "WebPage",
+        name: thread.title,
+        description: thread.fit,
+        url: `${siteUrl}/lab/${thread.slug}`,
+      },
+    ],
+  })),
   {
     path: "/work",
     title: "Work | PM Ops Map, TechSync Ops, and TurnFlow Home",
@@ -501,6 +522,14 @@ function buildBreadcrumbs(route) {
     return [
       { name: siteName, path: "/" },
       { name: "Notas", path: "/es/notas" },
+      { name: route.headline, path: route.path },
+    ];
+  }
+
+  if (route.path.startsWith("/lab/")) {
+    return [
+      { name: siteName, path: "/" },
+      { name: "Systems Lab", path: "/lab" },
       { name: route.headline, path: route.path },
     ];
   }
@@ -724,13 +753,14 @@ function renderRouteHtml(template, route, assetHead) {
 }
 
 async function main() {
-  const { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries } =
+  const { journalEntries, workCaseStudies, spanishSiteCopy, spanishJournalEntries, labThreads } =
     await loadAppData();
   routes = buildRoutes(
     buildJournalRoutes(journalEntries),
     buildWorkRoutes(workCaseStudies),
     spanishSiteCopy,
-    buildSpanishJournalRoutes(spanishJournalEntries)
+    buildSpanishJournalRoutes(spanishJournalEntries),
+    labThreads
   );
 
   const templatePath = path.join(distDir, "index.html");
