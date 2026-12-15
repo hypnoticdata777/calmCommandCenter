@@ -4,6 +4,7 @@ import App from "./App";
 import { Work } from "./pages/Work";
 import { WorkCaseStudy } from "./pages/WorkCaseStudy";
 import { Lab } from "./pages/Lab";
+import { LabThread } from "./pages/LabThread";
 import { Journal } from "./pages/Journal";
 import { JournalEntry } from "./pages/JournalEntry";
 import { About } from "./pages/About";
@@ -27,6 +28,7 @@ export function AppRouter() {
         <Route path="/work" element={<Work />} />
         <Route path="/work/:slug" element={<WorkCaseStudy />} />
         <Route path="/lab" element={<Lab />} />
+        <Route path="/lab/:slug" element={<LabThread />} />
         <Route path="/journal" element={<Journal />} />
         <Route path="/journal/:slug" element={<JournalEntry />} />
         <Route path="/about" element={<About />} />

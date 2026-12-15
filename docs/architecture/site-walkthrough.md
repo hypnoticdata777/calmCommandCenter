@@ -158,7 +158,8 @@ and should not be treated as reproducible project tooling.
 | `/journal/:slug` | `JournalEntry.tsx`; published `journalEntries` lookup |
 | `/work` | `Work.tsx`; shared case-study data plus overview-specific copy |
 | `/work/:slug` | `WorkCaseStudy.tsx`; `workCaseStudies` lookup |
-| `/lab` | `Lab.tsx`; experiment explanations and links |
+| `/lab` | `Lab.tsx`; expandable thread previews |
+| `/lab/:slug` | `LabThread.tsx`; full threads sourced from `labThreads.ts` |
 | `/about` | `About.tsx` |
 | `/contact` | `Contact.tsx`; email links, no submission backend |
 | `/es` | `SpanishHome.tsx`; `spanishSiteCopy` |
@@ -167,13 +168,13 @@ and should not be treated as reproducible project tooling.
 | `/es/notas/:slug` | `SpanishJournalEntry.tsx` |
 | `*` | `NotFound.tsx` |
 
-Current public page count: **27** — six English index/static pages, 13 English
-articles, three Work detail pages, three Spanish index/static pages, and two
+Current public page count: **31** — six English index/static pages, 13 English
+articles, three Work detail pages, four Systems Lab threads, three Spanish index/static pages, and two
 Spanish articles. Image/download URLs are static assets, not sitemap page entries.
 The 404 component does not by itself guarantee an HTTP 404 status from the host.
 
 The proposed `/tools` directory and additional project pages are **not implemented**.
-The current visible navigation remains Journal, Lab, Work, About, and Contact.
+The current visible navigation remains Journal, Systems Lab, Work, About, and Contact.
 
 ## 5. Data and Rendering Flow
 
@@ -279,7 +280,7 @@ must declare the same favicon assets.
 `public/sitemap.xml` and the expected-schema map in `validate-seo.mjs` are maintained
 separately. They do not automatically change when an article record is added.
 The live validator derives its expected URL count from that map rather than a
-separate numeric constant. Keep all 27 current entries consistent when adding routes.
+separate numeric constant. Keep all 31 current entries consistent when adding routes.
 
 ## 7. Public Assets, Favicon, and Downloads
 

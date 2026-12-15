@@ -18,7 +18,7 @@ The default look is dark and editorial: serif type, red accents, soft glows, and
 
 ## SEO and prerendering
 
-The production build generates route-specific titles, descriptions, canonical URLs, social previews, structured data, and limited fallback HTML for **27 public routes**. React mounts the full pages and interactive features in the browser with `createRoot`. See the [sitemap](public/sitemap.xml) and [prerender script](scripts/prerender-seo.mjs).
+The production build generates route-specific titles, descriptions, canonical URLs, social previews, structured data, and limited fallback HTML for **31 public routes**. React mounts the full pages and interactive features in the browser with `createRoot`. See the [sitemap](public/sitemap.xml) and [prerender script](scripts/prerender-seo.mjs).
 
 For the rollout history and dated production checks, see the [SEO progress log](docs/seo/seo-progress-log.md). The [content release checklist](docs/seo/content-release-checklist.md) covers build checks, post-deploy validation with `npm run validate:seo`, and indexing requests in Search Console.
 
@@ -123,6 +123,10 @@ Each route links to its page component. Routes that share a component load their
 | [`/es/notas`](src/app/pages/es/SpanishJournal.tsx) | Spanish notes index with Nota 2 and Nota 1 |
 | [`/es/notas/emailvault-necesitaba-fronteras`](src/app/pages/es/SpanishJournalEntry.tsx) | Nota 2: EmailVault, Gmail OAuth, and preservation boundaries |
 | [`/lab`](src/app/pages/Lab.tsx) | Systems Lab index with expandable threads on product logic and experiments |
+| [`/lab/role-aware-maintenance-lanes`](src/app/pages/LabThread.tsx) | Role-aware maintenance lanes thread |
+| [`/lab/m3ldsync-reconciliation`](src/app/pages/LabThread.tsx) | m3ldSync reconciliation thread |
+| [`/lab/vendorradar-memory`](src/app/pages/LabThread.tsx) | VendorRadar memory thread |
+| [`/lab/journal-lab-work-system`](src/app/pages/LabThread.tsx) | Journal–Systems Lab–Work system thread |
 | [`/work`](src/app/pages/Work.tsx) | Case studies shipped: PM Ops Map, TechSync Ops, and TurnFlow Home |
 | [`/work/pm-ops-map`](src/app/pages/WorkCaseStudy.tsx) | PM Ops Map case study page |
 | [`/work/techsync-ops`](src/app/pages/WorkCaseStudy.tsx) | TechSync Ops case study page |
@@ -312,7 +316,7 @@ tsconfig.node.json                # Vite configuration type checking
 scripts/                          # Build-time SEO, live SEO, lint, performance checks
 tests/content-data.test.mjs        # Nine current content/rendering tests
 public/
-  sitemap.xml                     # 27 current public page URLs
+  sitemap.xml                     # 31 current public page URLs
   robots.txt
   favicon-v2-{16,32,64}.png
   favicon.ico
