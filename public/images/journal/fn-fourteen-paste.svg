@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 1152" width="2048" height="1152" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#292929">
+  <rect width="2048" height="1152" fill="#f5f4ef"/>
+  <rect x="946" y="109" width="156" height="934" rx="8"/>
+  <g stroke="#242424" stroke-width="20">
+    <rect x="270" y="316" width="520" height="520" rx="67" fill="#25ac9f"/>
+    <rect x="1257" y="316" width="522" height="520" rx="67" fill="#aaa"/>
+  </g>
+  <text x="530" y="727" font-size="430" fill="#f5f4ef">?</text>
+  <text x="1518" y="619" font-size="120">PASTE</text>
+</svg>
