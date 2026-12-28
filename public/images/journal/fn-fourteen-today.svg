@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 1152" width="2048" height="1152" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#292929">
+  <rect width="2048" height="1152" fill="#f5f4ef"/>
+  <g stroke="#303030" stroke-width="10" stroke-linejoin="round" fill="#aaa">
+    <path d="M758 440l215 256v145l102 -38V696l214 -256Z"/>
+    <path fill="#ccc" stroke="none" d="M810 468l168 226v139l26 -11V694L865 468Z"/>
+    <path d="M758 393v48a266 39 0 0 0 531 0v-48Z"/>
+    <ellipse cx="1024" cy="394" rx="266" ry="39" fill="#909090"/>
+    <circle cx="1024" cy="147" r="35"/>
+    <circle cx="885" cy="179" r="35"/>
+    <circle cx="1163" cy="173" r="35"/>
+    <circle cx="814" cy="277" r="35"/>
+    <circle cx="962" cy="263" r="35"/>
+    <circle cx="1086" cy="254" r="35"/>
+    <circle cx="1234" cy="275" r="35"/>
+    <circle cx="895" cy="359" r="35"/>
+    <circle cx="1024" cy="365" r="35"/>
+    <circle cx="1152" cy="352" r="35"/>
+    <circle cx="1024" cy="906" r="35" fill="#25b4a6"/>
+  </g>
+  <text x="1024" y="1044" font-size="74">TODAY</text>
+</svg>

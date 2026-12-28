@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 1152" width="2048" height="1152" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#292929">
+  <rect width="2048" height="1152" fill="#f5f4ef"/>
+  <defs>
+    <g id="task">
+      <path d="M340 0h456" stroke="#aaa" stroke-width="25"/>
+      <path d="M297 0v33h-65v-65h55 M249 -5l17 17 46 -46" stroke="#292929" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </defs>
+  <use href="#task" y="196"/>
+  <use href="#task" y="295"/>
+  <use href="#task" y="394"/>
+  <use href="#task" y="493"/>
+  <use href="#task" y="592"/>
+  <use href="#task" y="691"/>
+  <use href="#task" y="790"/>
+  <use href="#task" y="889"/>
+  <g stroke="#303030" stroke-width="15" fill="#aaa">
+    <circle cx="1536" cy="540" r="298"/>
+    <circle cx="1536" cy="540" r="245" fill="#f5f4ef"/>
+    <circle cx="1536" cy="540" r="195"/>
+    <circle cx="1536" cy="540" r="144" fill="#f5f4ef"/>
+    <circle cx="1536" cy="540" r="93"/>
+    <circle cx="1536" cy="540" r="42" fill="#f5f4ef"/>
+  </g>
+  <g fill="#29bcb2" stroke="#292929" stroke-width="8" stroke-linejoin="round">
+    <path d="M1743 322l-6 -63 66 -67 7 64 70 7 -67 69 -65 -6Z"/>
+    <path d="M1533 544l29 -78 7 26 246 -256q11 -10 19 0t-1 18l-251 252 26 10Z"/>
+  </g>
+  <text x="512" y="1044" font-size="74">TASKS</text>
+  <text x="1536" y="1044" font-size="74">OUTCOMES</text>
+</svg>

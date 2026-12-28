@@ -1537,10 +1537,12 @@ export const journalEntries = [
       "**Why it matters:** Your company hired you to help solve its problems, not just to send the email and tell yourself \"great work.\" If you don't understand the objective, ask.",
       "**At work:** A property I helped manage was short on cash, and maintenance requests kept coming. Approving them all was the task. Protecting residents without deepening the shortfall was the objective. So we paid for essential repairs and vendors first, paused the rest, and took the funding conversation to the owner.",
       "We stopped managing tasks and started managing outcomes.",
+      "![A checked task list beside an arrow hitting the center of a target.](/images/journal/fn-fourteen-outcomes.svg)",
       "**In the build:** Code works the same way. You can finish every feature and still miss the point. Coding Picasso styled programs only you understand is not the objective of building software. Solving problems is. LLMs can help you write the code, but you still have to get your hands dirty and know what you're solving.",
       "Here's what that looked like this week: the buttons worked, but they didn't explain what gets copied, how long it stays on the clipboard, what the browser might block, or that pasting can replace data you already have. So the objective fit in one line: help people understand the button before they press it.",
       "## 2. Prioritize ruthlessly",
       "You already know you can't finish all the work placed upon you every day. By prioritizing ruthlessly, you define what \"work\" was that day.",
+      "![A funnel narrows ten gray dots to one teal dot labeled Today.](/images/journal/fn-fourteen-today.svg)",
       "**Why it matters:** A lot of remote jobs struggle to account for friction time. They expect you to move a lot of work without measuring if you can. But if yours isn't done when it's needed, you let down your team.",
       "So at least 3 times a day, check if the next 30-60 minutes are the best use of your time. You catch things faster, and if nothing's on fire, great. Continue in the holy, and now scarce, deep work.",
       "**In the build:** Software has one word for this: tradeoffs. \"Prioritize this\" over \"that.\" I made two:",
@@ -1553,6 +1555,7 @@ export const journalEntries = [
       "**In the build:** Ask the same of your code. Why does it exist?",
       "- To flesh out a problem you keep seeing?\n- To make your personal life easier?\n- To show off and feel like you achieved something?",
       "This help existed so people could read safely before acting. That gave me \"what good looks like\": reading about Paste must never trigger Paste. I kept the help buttons separate from the real ones, then broke that rule on purpose to see if my tests would catch it. They did.",
+      "![A thick divider separates a teal help button from a gray Paste button.](/images/journal/fn-fourteen-paste.svg)",
       "Much to my chagrin, this year I found no better way to answer these questions than hitting the streets and talking to businesses. More of that in another note.",
       "## Take these into 2027",
       "Before you start your next task, ask:",
@@ -1868,7 +1871,7 @@ export function Journal() {
                     <JournalBody
                       sections={entry.sections}
                       imageCaptions={journalImageCaptions}
-                      compactImages={["why-automated-fixes-break-production-systems", "caffeine-context-and-ci-cd", "the-economics-of-everyday-decisions"].includes(entry.slug)}
+                      compactImages={["why-automated-fixes-break-production-systems", "caffeine-context-and-ci-cd", "the-economics-of-everyday-decisions", "stop-coasting-through-work-and-code"].includes(entry.slug)}
                       prominentEmphasis={entry.slug === "the-economics-of-everyday-decisions"}
                       subheads={journalSubheads}
                       strongLines={journalStrongLines}

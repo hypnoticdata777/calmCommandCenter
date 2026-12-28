@@ -12,5 +12,8 @@ export const journalImageCaptions: Readonly<Record<string, string>> = {
   "/images/journal/fn-thirteen-eleventh-floor.webp": "The eleventh floor, where it all began. Illustrative office scene.",
   "/images/journal/fn-thirteen-noi-scenario.webp": "Illustrative scenario using the article’s assumptions. $800 in lost rent plus $400 in routine turnover expenses lowers NOI by $1,200.",
   "/images/journal/fn-thirteen-spare-key.webp": "The spare key shares the same point of failure as the original. Editorial illustration.",
-  "/images/journal/fn-thirteen-feeding-the-machine.webp": "Feeding and being fed by the machine. Editorial illustration."
+  "/images/journal/fn-thirteen-feeding-the-machine.webp": "Feeding and being fed by the machine. Editorial illustration.",
+  "/images/journal/fn-fourteen-outcomes.svg": "The goal was to keep residents safe while the property was short on cash.",
+  "/images/journal/fn-fourteen-today.svg": "Which task deserves the next 30–60 minutes?",
+  "/images/journal/fn-fourteen-paste.svg": "Opening Help should leave your data untouched."
 };
