@@ -306,6 +306,10 @@ V11 should focus on external validation and content-source cleanup:
 - Consider a shared content manifest so sitemap, prerender metadata, page content, and validators all pull from one source.
 - Review Core Web Vitals in Search Console once field data is available.
 
+## December 27, 2026 — Field Note 14
+
+Prepared [Stop Coasting Through Work and Code](https://h777.dev/journal/stop-coasting-through-work-and-code) for the Journal with a link to the PM Ops Map case study and [PR #120](https://github.com/hypnoticdata777/pm-ops-map/pull/120). The Journal data supplies the canonical URL and article metadata. Added the note to the sitemap and SEO checks. Verify the public route after deployment.
+
 ## Operating Rule Going Forward
 
 Every new public piece of content should get:

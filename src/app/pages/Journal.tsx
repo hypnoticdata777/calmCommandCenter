@@ -1517,6 +1517,65 @@ export const journalEntries = [
       }
     ]
   },
+  {
+    "label": "Field Note 14",
+    "category": "Field Note",
+    "slug": "stop-coasting-through-work-and-code",
+    "title": "Stop Coasting Through Work and Code",
+    "readTime": "4 min read",
+    "approximateWordCount": 790,
+    "type": "Remote Work × Operations × Engineering",
+    "date": "Dec 27, 2026",
+    "dateISO": "2026-12-27",
+    "excerpt": "Three habits from remote work helped me explain Copy State and Paste State in PM Ops Map and test that reading about Paste could never trigger it.",
+    "comingSoon": false,
+    "sections": [
+      "I've worked remotely since 2013. These three principles aren't rocket science, but they're commonly overlooked. **Know the objective, prioritize ruthlessly, and know why the work exists.** They've worked for me in operations, and this week they held up in code too.",
+      "The test subject was PM Ops Map, my free tool for property management teams. It has two buttons, Copy State and Paste State, that move your data through the clipboard. My job was to explain them properly.",
+      "## 1. Understand the objective",
+      "Sounds pretty obvious, right? But you'd be surprised how many people just coast, doing only the very explicitly asked tasks.",
+      "**Why it matters:** Your company hired you to help solve its problems, not just to send the email and tell yourself \"great work.\" If you don't understand the objective, ask.",
+      "**At work:** A property I helped manage was short on cash, and maintenance requests kept coming. Approving them all was the task. Protecting residents without deepening the shortfall was the objective. So we paid for essential repairs and vendors first, paused the rest, and took the funding conversation to the owner.",
+      "We stopped managing tasks and started managing outcomes.",
+      "**In the build:** Code works the same way. You can finish every feature and still miss the point. Coding Picasso styled programs only you understand is not the objective of building software. Solving problems is. LLMs can help you write the code, but you still have to get your hands dirty and know what you're solving.",
+      "Here's what that looked like this week: the buttons worked, but they didn't explain what gets copied, how long it stays on the clipboard, what the browser might block, or that pasting can replace data you already have. So the objective fit in one line: help people understand the button before they press it.",
+      "## 2. Prioritize ruthlessly",
+      "You already know you can't finish all the work placed upon you every day. By prioritizing ruthlessly, you define what \"work\" was that day.",
+      "**Why it matters:** A lot of remote jobs struggle to account for friction time. They expect you to move a lot of work without measuring if you can. But if yours isn't done when it's needed, you let down your team.",
+      "So at least 3 times a day, check if the next 30-60 minutes are the best use of your time. You catch things faster, and if nothing's on fire, great. Continue in the holy, and now scarce, deep work.",
+      "**In the build:** Software has one word for this: tradeoffs. \"Prioritize this\" over \"that.\" I made two:",
+      "- **Reuse over rebuild.** The app already had a help window that worked, so I used it instead of building another one.\n- **Finish over expand.** Mid-build, new feedback came in about editing dates and board visibility. Good ideas, wrong session. Both went to the backlog with their own names.",
+      "Your time is finite, whether you dev alone or with a team. Prioritize, prioritize, prioritize. Ignore this at your peril.",
+      "## 3. Know why the work exists",
+      "A remote company should always name its mission and vision, so you keep them top of mind when solving day to day challenges.",
+      "**Why it matters:** Many companies, especially startups, haven't defined their own \"what good looks like,\" so you get \"do it this way\" instead. That's not repeatable. What's not repeatable is not measurable, and then how do you know you're doing good?",
+      "You can't force this one from middle management or below. But asking your manager or owner will help a ton when you find yourself deciding on an emergency call.",
+      "**In the build:** Ask the same of your code. Why does it exist?",
+      "- To flesh out a problem you keep seeing?\n- To make your personal life easier?\n- To show off and feel like you achieved something?",
+      "This help existed so people could read safely before acting. That gave me \"what good looks like\": reading about Paste must never trigger Paste. I kept the help buttons separate from the real ones, then broke that rule on purpose to see if my tests would catch it. They did.",
+      "Much to my chagrin, this year I found no better way to answer these questions than hitting the streets and talking to businesses. More of that in another note.",
+      "## Take these into 2027",
+      "Before you start your next task, ask:",
+      "1. **Objective:** What problem am I actually solving?",
+      "2. **Priorities:** Is this the best use of my next 30-60 minutes?",
+      "3. **Purpose:** Why does this work exist, and who does it help?",
+      "If you can't answer one, stop and ask. That's not slowing down. That's caring about your work.",
+      "2026 was a crazy year for all of us. Go build bigger and better things in 2027.",
+      "*See the build:* [PR #120](https://github.com/hypnoticdata777/pm-ops-map/pull/120)"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Work",
+        "title": "PM Ops Map: a day-one operating system",
+        "href": "/work/pm-ops-map"
+      },
+      {
+        "label": "Journal",
+        "title": "Busy Isn’t a KPI. Here’s What to Measure Instead.",
+        "href": "/journal/the-economics-of-everyday-decisions"
+      }
+    ]
+  },
 ];
 
 export const journalSubheads = new Set([

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 const expectedTypesByPath = new Map([
+  ["/journal/stop-coasting-through-work-and-code", ["WebSite", "Person", "BlogPosting", "BreadcrumbList"]],
   ["/journal/the-economics-of-everyday-decisions", ["WebSite", "Person", "BlogPosting", "BreadcrumbList"]],
   ["/journal/caffeine-context-and-ci-cd", ["WebSite", "Person", "BlogPosting", "BreadcrumbList"]],
   ["/journal/why-automated-fixes-break-production-systems", ["WebSite", "Person", "BlogPosting", "BreadcrumbList"]],
