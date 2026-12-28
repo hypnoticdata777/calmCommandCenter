@@ -117,6 +117,7 @@ Each route links to its page component. Routes that share a component load their
 | [`/journal/why-automated-fixes-break-production-systems`](src/app/pages/JournalEntry.tsx) | Field Note 11: dependency fixes and invitation boundaries |
 | [`/journal/caffeine-context-and-ci-cd`](src/app/pages/JournalEntry.tsx) | Field Note 12: runner drift, browser tests, and operational verification |
 | [`/journal/the-economics-of-everyday-decisions`](src/app/pages/JournalEntry.tsx) | Field Note 13: Busy Isn’t a KPI. Here’s What to Measure Instead. |
+| [`/journal/stop-coasting-through-work-and-code`](src/app/pages/JournalEntry.tsx) | Field Note 14: Stop Coasting Through Work and Code |
 | [`/es`](src/app/pages/es/SpanishHome.tsx) | Spanish home page |
 | [`/es/contacto`](src/app/pages/es/SpanishContact.tsx) | Spanish contact page |
 | [`/es/notas/un-dashboard-acumula-datos-un-centro-de-comando-asigna-realidad`](src/app/pages/es/SpanishJournalEntry.tsx) | Spanish Nota 1 article page |

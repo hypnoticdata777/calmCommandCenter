@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://h777.dev/journal</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -75,6 +75,12 @@
   <url>
     <loc>https://h777.dev/journal/the-economics-of-everyday-decisions</loc>
     <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://h777.dev/journal/stop-coasting-through-work-and-code</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
